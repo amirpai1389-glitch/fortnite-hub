@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <title>ورود | Fortnite Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, sans-serif; background: #0b0e14; color: #e6eaf0; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 12% 10%,#14243a 0,transparent 36%),radial-gradient(ellipse at 90% 95%,#21153a 0,transparent 34%),#0b0e14; }
+    a { color: inherit; }
+    .topbar { width: min(1120px,100%); margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.4px; background: linear-gradient(90deg,#00d4ff,#9b64ff); color: transparent; background-clip: text; }
+    .language-picker { display: flex; gap: 8px; }
+    .language-picker button { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #ffffff19; border-radius: 12px; background: #111925; color: #b7c1ce; font: inherit; cursor: pointer; transition: .2s; }
+    .language-picker button[aria-pressed="true"], .language-picker button:hover { border-color: #00d4ff80; background: #112432; color: #fff; }
+    .flag { font-size: 1.1rem; line-height: 1; }
+    main { width: min(1120px,100%); margin: 24px auto 60px; padding: 0 24px; }
+    .card { max-width: 760px; margin: auto; padding: clamp(24px,5vw,46px); border: 1px solid #ffffff15; border-radius: 24px; background: linear-gradient(145deg,#141c29f5,#10151ff5); box-shadow: 0 28px 90px #0007; }
+    .eyebrow { margin: 0 0 10px; color: #00d4ff; font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.8rem,5vw,2.4rem); }
+    .subtitle { margin: 0 0 26px; color: #9da9b8; line-height: 1.8; }
+    .field { display: grid; gap: 8px; margin: 18px 0; }
+    label, legend { color: #d7dfe9; font-size: .92rem; font-weight: 600; }
+    input[type="email"], input[type="password"] { width: 100%; padding: 13px 15px; border: 1px solid #ffffff20; border-radius: 12px; outline: none; background: #0c121c; color: #f2f5f8; font: inherit; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; }
+    input::placeholder { color: #637083; }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-inline-end: 72px; }
+    .toggle-password { position: absolute; inset-block: 0; inset-inline-end: 9px; border: 0; background: transparent; color: #9da9b8; font: inherit; cursor: pointer; }
+    fieldset { min-width: 0; margin: 26px 0 18px; padding: 0; border: 0; }
+    legend { margin-bottom: 12px; }
+    .avatar-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 10px; }
+    .avatar-option { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(145deg,#1a2535,#101722); cursor: pointer; transition: transform .18s,border-color .18s; }
+    .avatar-option:hover { transform: translateY(-2px); }
+    .avatar-option[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
+    .avatar-art { font-size: clamp(1.3rem,4vw,2rem); filter: drop-shadow(0 3px 4px #0006); }
+    .avatar-option.is-upload { color: #00d4ff; font-size: 1.5rem; }
+    .avatar-option.is-upload .avatar-art { display: none; }
+    .avatar-option img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .upload-meta { min-height: 1.5em; margin: 10px 0 0; color: #8996a6; font-size: .82rem; }
+    .upload-help { margin: 0; color: #7f8b9b; font-size: .82rem; line-height: 1.7; }
+    .submit { width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: white; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 9px 28px #00bde033; }
+    .submit:hover { filter: brightness(1.1); }
+    .notice { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #ffc85755; border-radius: 12px; background: #ffc8570d; color: #e8c77d; font-size: .82rem; line-height: 1.7; }
+    .message { min-height: 1.5em; margin: 12px 0 0; color: #71d7ff; font-size: .9rem; }
+    .back { display: inline-block; margin-top: 22px; color: #9da9b8; font-size: .9rem; text-decoration: none; }
+    .back:hover { color: #00d4ff; }
+    @media (max-width: 650px) {
+      .topbar { padding: 17px 16px; }
+      .language-picker { gap: 5px; }
+      .language-picker button { padding: 8px; font-size: .8rem; }
+      .language-picker .language-name { display: none; }
+      main { margin-top: 12px; padding: 0 14px; }
+      .card { border-radius: 19px; }
+      .avatar-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FORTNITE HUB</a>
+    <div class="language-picker" role="group" aria-label="Language">
+      <button type="button" data-lang="fa" aria-pressed="true"><span class="flag" aria-hidden="true">🇮🇷</span><span class="language-name">فارسی</span></button>
+      <button type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button>
+      <button type="button" data-lang="de" aria-pressed="false"><span class="flag" aria-hidden="true">🇩🇪</span><span class="language-name">Deutsch</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="pageTitle">
+      <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
+      <h1 id="pageTitle" data-i18n="title">ورود به Fortnite Hub</h1>
+      <p class="subtitle" data-i18n="subtitle">با ایمیلت وارد شو و آواتار دلخواهت را برای پروفایل انتخاب کن.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email" data-i18n="emailLabel">آدرس ایمیل</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password" data-i18n="passwordLabel">رمز عبور</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button id="togglePassword" class="toggle-password" type="button" aria-pressed="false" data-i18n="showPassword">نمایش</button>
+          </div>
+        </div>
+        <fieldset>
+          <legend data-i18n="avatarLegend">آواتار پروفایل — ۲۰ انتخاب</legend>
+          <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection"></div>
+          <p class="upload-meta" id="uploadMeta" aria-live="polite"></p>
+          <p class="upload-help" data-i18n="uploadHelp">یا تصویر خودت را از گالری انتخاب کن. فرمت‌های تصویر تا سقف ۱۰۰ مگابایت پشتیبانی می‌شوند.</p>
+        </fieldset>
+        <button class="submit" type="submit" data-i18n="submit">ورود با ایمیل</button>
+        <p class="message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="notice" data-i18n="notice">این صفحه فعلاً نمایشی است؛ ورود واقعی تا اتصال امن به سرویس احراز هویت فعال نیست. اطلاعات ورود به هیچ سروری ارسال نمی‌شود و تصویر انتخابی فقط برای پیش‌نمایش در همین صفحه استفاده می‌شود.</p>
+      <a class="back" href="index.html" data-i18n="back">← بازگشت به سایت</a>
+    </section>
+  </main>
+  <input id="avatarUpload" type="file" accept="image/*" hidden>
+  <script>
+    const translations = {
+      fa: {
+        eyebrow: "حساب بازیکن", title: "ورود به Fortnite Hub",
+        subtitle: "با ایمیلت وارد شو و آواتار دلخواهت را برای پروفایل انتخاب کن.",
+        emailLabel: "آدرس ایمیل", passwordLabel: "رمز عبور", showPassword: "نمایش", hidePassword: "پنهان",
+        avatarLegend: "آواتار پروفایل — ۲۰ انتخاب", uploadHelp: "یا تصویر خودت را از گالری انتخاب کن. فرمت‌های تصویر تا سقف ۱۰۰ مگابایت پشتیبانی می‌شوند.",
+        submit: "ورود با ایمیل",
+        notice: "این صفحه فعلاً نمایشی است؛ ورود واقعی تا اتصال امن به سرویس احراز هویت فعال نیست. اطلاعات ورود به هیچ سروری ارسال نمی‌شود و تصویر انتخابی فقط برای پیش‌نمایش در همین صفحه استفاده می‌شود.",
+        back: "← بازگشت به سایت", uploadLabel: "انتخاب تصویر از گالری", invalidImage: "لطفاً یک فایل تصویری معتبر انتخاب کن.",
+        tooLarge: "حجم تصویر باید کمتر از ۱۰۰ مگابایت باشد.", fileReady: "تصویر انتخاب شد",
+        authUnavailable: "ورود واقعی هنوز راه‌اندازی نشده است؛ اطلاعاتت ارسال یا ذخیره نشد.",
+        avatarSelected: "آواتار انتخاب شد", avatarLabel: "آواتار شماره"
+      },
+      en: {
+        eyebrow: "Player account", title: "Sign in to Fortnite Hub",
+        subtitle: "Sign in with your email and choose an avatar for your profile.",
+        emailLabel: "Email address", passwordLabel: "Password", showPassword: "Show", hidePassword: "Hide",
+        avatarLegend: "Profile avatar — choose from 20", uploadHelp: "Or pick an image from your gallery. Image files up to 100 MB are supported.",
+        submit: "Sign in with email",
+        notice: "This page is a frontend demo. Real sign-in stays disabled until a secure authentication service is connected. Credentials are not sent to any server, and your selected image is only previewed on this page.",
+        back: "← Back to the site", uploadLabel: "Choose an image from your gallery", invalidImage: "Please choose a valid image file.",
+        tooLarge: "The image must be smaller than 100 MB.", fileReady: "Image selected",
+        authUnavailable: "Sign-in is not set up yet; your credentials were not sent or saved.",
+        avatarSelected: "Avatar selected", avatarLabel: "Avatar number"
+      },
+      de: {
+        eyebrow: "Spielerkonto", title: "Bei Fortnite Hub anmelden",
+        subtitle: "Melde dich mit deiner E-Mail an und wähle einen Avatar für dein Profil.",
+        emailLabel: "E-Mail-Adresse", passwordLabel: "Passwort", showPassword: "Anzeigen", hidePassword: "Ausblenden",
+        avatarLegend: "Profil-Avatar — 20 zur Auswahl", uploadHelp: "Oder wähle ein Bild aus deiner Galerie. Bilddateien bis zu 100 MB werden unterstützt.",
+        submit: "Mit E-Mail anmelden",
+        notice: "Diese Seite ist derzeit eine Frontend-Demo. Die echte Anmeldung bleibt deaktiviert, bis ein sicherer Authentifizierungsdienst verbunden ist. Zugangsdaten werden an keinen Server gesendet; dein Bild wird nur hier als Vorschau angezeigt.",
+        back: "← Zurück zur Website", uploadLabel: "Bild aus der Galerie auswählen", invalidImage: "Bitte wähle eine gültige Bilddatei aus.",
+        tooLarge: "Das Bild muss kleiner als 100 MB sein.", fileReady: "Bild ausgewählt",
+        authUnavailable: "Die Anmeldung ist noch nicht eingerichtet; deine Zugangsdaten wurden weder gesendet noch gespeichert.",
+        avatarSelected: "Avatar ausgewählt", avatarLabel: "Avatar Nummer"
+      }
+    };
+    const avatarEmojis = ["🦊","🐼","🐸","🐯","🐺","🦁","🐨","🐙","🦄","🐲","🦉","🐵","🐧","🐻","🦖","🐱","🐰","🦋","🐢","👾"];
+    const avatarGrid = document.getElementById("avatarGrid");
+    const uploadInput = document.getElementById("avatarUpload");
+    const uploadMeta = document.getElementById("uploadMeta");
+    const formMessage = document.getElementById("formMessage");
+    let activeLang = "fa";
+    let selectedAvatar = null;
+    let previewUrl = null;
+    const maxImageBytes = 100 * 1024 * 1024;
+    function t(key) { return translations[activeLang][key]; }
+
+    function selectAvatar(button, value) {
+      avatarGrid.querySelectorAll(".avatar-option").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+      selectedAvatar = value;
+      formMessage.textContent = t("avatarSelected");
+    }
+    avatarEmojis.forEach((emoji, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "avatar-option";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `${t("avatarLabel")} ${index + 1}`);
+      button.title = `${t("avatarLabel")} ${index + 1}`;
+      const art = document.createElement("span");
+      art.className = "avatar-art";
+      art.textContent = emoji;
+      button.append(art);
+      button.addEventListener("click", () => {
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+          uploadMeta.textContent = "";
+        }
+        selectAvatar(button, `preset-${index + 1}`);
+      });
+      avatarGrid.append(button);
+    });
+    const uploadButton = document.createElement("button");
+    uploadButton.type = "button";
+    uploadButton.className = "avatar-option is-upload";
+    uploadButton.setAttribute("aria-pressed", "false");
+    uploadButton.setAttribute("aria-label", t("uploadLabel"));
+    uploadButton.title = t("uploadLabel");
+    uploadButton.innerHTML = '<span class="avatar-art" aria-hidden="true">+</span>';
+    uploadButton.addEventListener("click", () => uploadInput.click());
+    avatarGrid.append(uploadButton);
+
+    uploadInput.addEventListener("change", () => {
+      const file = uploadInput.files?.[0];
+      uploadInput.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        formMessage.textContent = t("invalidImage");
+        return;
+      }
+      if (file.size > maxImageBytes) {
+        formMessage.textContent = t("tooLarge");
+        return;
+      }
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      const image = document.createElement("img");
+      image.src = previewUrl;
+      image.alt = t("uploadLabel");
+      uploadButton.replaceChildren(image);
+      uploadMeta.textContent = `${t("fileReady")}: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+      selectAvatar(uploadButton, "uploaded-preview");
+    });
+
+    document.getElementById("togglePassword").addEventListener("click", event => {
+      const password = document.getElementById("password");
+      const visible = password.type === "password";
+      password.type = visible ? "text" : "password";
+      event.currentTarget.setAttribute("aria-pressed", String(visible));
+      event.currentTarget.textContent = visible ? t("hidePassword") : t("showPassword");
+    });
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      formMessage.textContent = t("authUnavailable");
+      document.getElementById("password").value = "";
+    });
+
+    document.querySelectorAll(".language-picker button").forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+    function setLanguage(lang) {
+      activeLang = translations[lang] ? lang : "fa";
+      document.documentElement.lang = activeLang;
+      document.documentElement.dir = activeLang === "fa" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (key === "showPassword") {
+          element.textContent = document.getElementById("password").type === "password" ? t("showPassword") : t("hidePassword");
+        } else {
+          element.textContent = t(key);
+        }
+      });
+      document.querySelectorAll(".language-picker button").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.lang === activeLang)));
+      avatarGrid.querySelectorAll(".avatar-option").forEach((option, index) => {
+        const label = index === 20 ? t("uploadLabel") : `${t("avatarLabel")} ${index + 1}`;
+        option.setAttribute("aria-label", label);
+        option.title = label;
+      });
+    }
+    window.addEventListener("beforeunload", () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    });
+  </script>
+</body>
+</html>
