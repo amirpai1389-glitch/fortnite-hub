@@ -15,9 +15,8 @@
     a { color: inherit; }
     .topbar { width: min(1120px,100%); margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.4px; background: linear-gradient(90deg,#00d4ff,#9b64ff); color: transparent; background-clip: text; }
-    .language-picker { display: flex; gap: 8px; }
-    .language-picker button, .language-choice { display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #ffffff19; border-radius: 12px; background: #111925; color: #b7c1ce; font: inherit; cursor: pointer; transition: .2s; }
-    .language-picker button[aria-pressed="true"], .language-picker button:hover, .language-choice:hover, .language-choice[aria-pressed="true"] { border-color: #00d4ff80; background: #112432; color: #fff; }
+    .language-choice { display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #ffffff19; border-radius: 12px; background: #111925; color: #b7c1ce; font: inherit; cursor: pointer; transition: .2s; }
+    .language-choice:hover, .language-choice[aria-pressed="true"] { border-color: #00d4ff80; background: #112432; color: #fff; }
     .flag { font-size: 1.1rem; line-height: 1; }
     main { width: min(1120px,100%); margin: 24px auto 60px; padding: 0 24px; }
     .card { max-width: 760px; margin: auto; padding: clamp(24px,5vw,46px); border: 1px solid #ffffff15; border-radius: 24px; background: linear-gradient(145deg,#141c29f5,#10151ff5); box-shadow: 0 28px 90px #0007; }
@@ -35,7 +34,7 @@
     .field { display: grid; gap: 8px; margin: 18px 0; }
     .field[hidden], fieldset[hidden] { display: none; }
     label, legend { color: #d7dfe9; font-size: .92rem; font-weight: 600; }
-    input[type="email"], input[name="verificationCode"] { width: 100%; padding: 13px 15px; border: 1px solid #ffffff20; border-radius: 12px; outline: none; background: #0c121c; color: #f2f5f8; font: inherit; }
+    input[type="email"], input[name="displayName"] { width: 100%; padding: 13px 15px; border: 1px solid #ffffff20; border-radius: 12px; outline: none; background: #0c121c; color: #f2f5f8; font: inherit; }
     input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; }
     input::placeholder { color: #637083; }
     fieldset { min-width: 0; margin: 26px 0 18px; padding: 0; border: 0; }
@@ -46,22 +45,8 @@
     .avatar-option[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
     .avatar-art { display: block; width: 86%; height: 86%; filter: drop-shadow(0 3px 4px #0006); }
     .avatar-art svg { display: block; width: 100%; height: 100%; }
-    .avatar-option.is-upload { color: #00d4ff; font-size: 1.5rem; }
-    .avatar-option.is-upload .avatar-art { display: none; }
-    .avatar-option img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-    .upload-meta { min-height: 1.5em; margin: 10px 0 0; color: #8996a6; font-size: .82rem; }
-    .upload-help { margin: 0; color: #7f8b9b; font-size: .82rem; line-height: 1.7; }
     .submit { width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: white; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 9px 28px #00bde033; }
     .submit:hover { filter: brightness(1.1); }
-    .code-card[hidden] { display: none; }
-    .code-input { direction: ltr; text-align: center; font-size: 1.5rem !important; letter-spacing: .45em; }
-    .code-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
-    .code-actions button { padding: 0; border: 0; background: transparent; color: #9da9b8; font: inherit; cursor: pointer; }
-    .code-actions button:hover:not(:disabled) { color: #00d4ff; }
-    .code-actions button:disabled { opacity: .5; cursor: not-allowed; }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 8px; padding: 5px; border-radius: 13px; background: #0c121c; }
-    .mode-button { padding: 10px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #9da9b8; font: inherit; cursor: pointer; }
-    .mode-button[aria-pressed="true"] { border-color: #00d4ff55; background: #112432; color: #fff; }
     .change-language { padding: 0; border: 0; background: transparent; color: #8d9bac; font: inherit; font-size: .84rem; cursor: pointer; }
     .change-language:hover { color: #00d4ff; }
     .notice { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #ffc85755; border-radius: 12px; background: #ffc8570d; color: #e8c77d; font-size: .82rem; line-height: 1.7; }
@@ -96,151 +81,86 @@
     <section class="card auth-card" id="authCard" aria-labelledby="pageTitle" hidden>
       <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
       <h1 id="pageTitle" data-i18n="loginTitle">ورود به Fortnite Hub</h1>
-      <p class="subtitle" data-i18n="loginDescription">با ایمیلت وارد حساب کاربری‌ات شو.</p>
-      <div class="mode-switch" role="group" aria-label="Account action">
-        <button type="button" class="mode-button" data-mode="login" aria-pressed="true" data-i18n="loginMode">ورود</button>
-        <button type="button" class="mode-button" data-mode="register" aria-pressed="false" data-i18n="registerMode">ثبت‌نام</button>
-      </div>
+      <p class="subtitle" data-i18n="loginDescription">ایمیل، اسم و آواتارت رو انتخاب کن تا وارد سایت بشی.</p>
       <button class="change-language" id="changeLanguage" type="button" data-i18n="changeLanguage">← تغییر زبان</button>
       <form id="loginForm">
         <div class="field">
           <label for="email" data-i18n="emailLabel">آدرس ایمیل</label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         </div>
-        <fieldset id="avatarField" class="avatar-section" hidden>
+        <div class="field">
+          <label for="displayName" data-i18n="displayNameLabel">اسم نمایشی</label>
+          <input id="displayName" name="displayName" type="text" autocomplete="nickname" maxlength="32" required>
+        </div>
+        <fieldset id="avatarField" class="avatar-section">
           <legend data-i18n="avatarLegend">آواتار پروفایل — ۲۰ انتخاب</legend>
           <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection"></div>
-          <p class="upload-meta" id="uploadMeta" aria-live="polite"></p>
-          <p class="upload-help" data-i18n="uploadHelp">یا تصویر خودت را از گالری انتخاب کن. فرمت‌های تصویر تا سقف ۱۰۰ مگابایت پشتیبانی می‌شوند.</p>
         </fieldset>
-        <button class="submit" type="submit" data-i18n="loginSubmit">ورود با ایمیل</button>
+        <button class="submit" type="submit" data-i18n="loginSubmit">ورود به سایت</button>
         <p class="message" id="formMessage" role="status" aria-live="polite"></p>
       </form>
-      <p class="notice" data-i18n="notice">برای ورود، کد یک‌بارمصرف به ایمیلت ارسال می‌شود. در صورت ثبت‌نام، حساب پس از تأیید کد ساخته می‌شود.</p>
+      <p class="notice" data-i18n="notice">این پروفایل فقط روی همین مرورگر ذخیره می‌شود؛ ایمیل تأیید یا ورود امن در این نسخه فعال نیست.</p>
       <a class="back" href="index.html" data-i18n="back">← بازگشت به سایت</a>
     </section>
-    <section class="card code-card" id="codeCard" aria-labelledby="codeTitle" hidden>
-      <p class="eyebrow" data-i18n="codeEyebrow">تأیید ایمیل</p>
-      <h1 id="codeTitle" data-i18n="codeTitle">کد ایمیلت را وارد کن</h1>
-      <p class="subtitle"><span data-i18n="codeSentTo">کد تأیید به این ایمیل ارسال شد:</span> <strong id="sentEmail"></strong></p>
-      <form id="codeForm">
-        <div class="field">
-          <label for="verificationCode" data-i18n="codeLabel">کد ۶ رقمی</label>
-          <input class="code-input" id="verificationCode" name="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
-        </div>
-        <button class="submit" id="verifyButton" type="submit" data-i18n="verifyCode">تأیید کد</button>
-        <p class="message" id="codeMessage" role="status" aria-live="polite"></p>
-      </form>
-      <div class="code-actions">
-        <button id="resendCode" type="button" data-i18n="resendCode">ارسال دوباره کد</button>
-        <button id="changeEmail" type="button" data-i18n="changeEmail">تغییر ایمیل</button>
-      </div>
-    </section>
   </main>
-  <input id="avatarUpload" type="file" accept="image/*" hidden>
   <script src="avatars.js"></script>
-  <script src="auth-config.js"></script>
   <script>
     const translations = {
       fa: {
         eyebrow: "حساب بازیکن", languageTitle: "اول زبانت را انتخاب کن",
         languageSubtitle: "برای ادامه، زبان موردنظرت را انتخاب کن.", continue: "ادامه",
-        loginTitle: "ورود به Fortnite Hub", registerTitle: "ساخت حساب Fortnite Hub",
-        loginDescription: "با ایمیلت وارد حساب کاربری‌ات شو.",
-        registerDescription: "ایمیلت را وارد کن و یک آواتار گیمینگ برای پروفایلت انتخاب کن.",
-        loginMode: "ورود", registerMode: "ثبت‌نام", changeLanguage: "← تغییر زبان",
-        emailLabel: "آدرس ایمیل", codeEyebrow: "تأیید ایمیل", codeTitle: "کد ایمیلت را وارد کن",
-        codeSentTo: "کد تأیید به این ایمیل ارسال شد:", codeLabel: "کد ۶ رقمی",
-        verifyCode: "تأیید کد", resendCode: "ارسال دوباره کد", changeEmail: "تغییر ایمیل",
-        avatarLegend: "آواتار پروفایل — ۲۰ انتخاب", uploadHelp: "یا تصویر خودت را از گالری انتخاب کن. تصویر تا ۱۰۰ مگابایت فقط پیش‌نمایش می‌شود و فعلاً روی سرور ذخیره نمی‌شود.",
-        loginSubmit: "ورود با ایمیل", registerSubmit: "ساخت حساب",
-        notice: "پس از راه‌اندازی سرویس ایمیل، کد یک‌بارمصرف برای ورود یا ساخت حساب به ایمیلت ارسال می‌شود.",
-        back: "← بازگشت به سایت", uploadLabel: "انتخاب تصویر از گالری", invalidImage: "لطفاً یک فایل تصویری معتبر انتخاب کن.",
-        tooLarge: "حجم تصویر باید کمتر از ۱۰۰ مگابایت باشد.", fileReady: "تصویر انتخاب شد",
-        authUnavailable: "سرویس ارسال کد هنوز پیکربندی نشده است.",
-        sendCodeFailed: "ارسال کد ناموفق بود. ایمیل را بررسی کن و دوباره تلاش کن.",
-        verifyFailed: "کد تأیید نادرست یا منقضی شده است.",
-        codeSent: "کد تأیید ارسال شد. صندوق ورودی و هرزنامه را بررسی کن.",
-        verified: "ایمیل با موفقیت تأیید شد.",
-        resendWait: "برای ارسال دوباره کمی صبر کن.",
-        signInSucceeded: "ورود موفق بود.",
-        registerSucceeded: "حساب ساخته شد و ایمیل تأیید شد.",
-        chooseAvatar: "برای ساخت حساب، یکی از ۲۰ آواتار آماده را انتخاب کن؛ تصویر گالری فعلاً فقط پیش‌نمایش است.",
-        avatarSelected: "آواتار انتخاب شد", avatarLabel: "آواتار گیمینگ شماره"
+        loginTitle: "ورود به Fortnite Hub",
+        loginDescription: "ایمیل، اسم و آواتارت رو انتخاب کن تا وارد سایت بشی.",
+        changeLanguage: "← تغییر زبان", emailLabel: "آدرس ایمیل",
+        displayNameLabel: "اسم نمایشی", nameRequired: "یه اسم برای پروفایلت بنویس.",
+        avatarLegend: "آواتار گیمینگت رو انتخاب کن", avatarSelected: "آواتارت انتخاب شد.",
+        loginSubmit: "ورود به سایت",
+        notice: "این پروفایل فقط روی همین مرورگر ذخیره می‌شود؛ ایمیل تأیید یا ورود امن در این نسخه فعال نیست.",
+        back: "← بازگشت به سایت", avatarLabel: "آواتار گیمینگ شماره",
+        chooseAvatar: "یکی از ۲۰ آواتار رو انتخاب کن.",
+        profileSaved: "خوش اومدی! پروفایلت روی همین مرورگر ذخیره شد.",
+        saveFailed: "ذخیرهٔ پروفایل ممکن نشد. فضای ذخیره‌سازی مرورگر را بررسی کن."
       },
       en: {
         eyebrow: "Player account", languageTitle: "Choose your language first",
         languageSubtitle: "Select a language to continue.", continue: "Continue",
-        loginTitle: "Sign in to Fortnite Hub", registerTitle: "Create your Fortnite Hub account",
-        loginDescription: "Sign in to your account with your email.",
-        registerDescription: "Enter your email and choose a gaming avatar for your profile.",
-        loginMode: "Sign in", registerMode: "Create account", changeLanguage: "← Change language",
-        emailLabel: "Email address", codeEyebrow: "Email verification", codeTitle: "Enter your email code",
-        codeSentTo: "A verification code was sent to:", codeLabel: "6-digit code",
-        verifyCode: "Verify code", resendCode: "Resend code", changeEmail: "Change email",
-        avatarLegend: "Profile avatar — choose from 20", uploadHelp: "Or pick an image from your gallery. Images up to 100 MB are previewed locally and are not stored on the server.",
-        loginSubmit: "Sign in with email", registerSubmit: "Create account",
-        notice: "Once email authentication is configured, a one-time code will be sent to sign in or create an account.",
-        back: "← Back to the site", uploadLabel: "Choose an image from your gallery", invalidImage: "Please choose a valid image file.",
-        tooLarge: "The image must be smaller than 100 MB.", fileReady: "Image selected",
-        authUnavailable: "Email code delivery is not configured yet.",
-        sendCodeFailed: "Could not send the code. Check the email and try again.",
-        verifyFailed: "The verification code is invalid or expired.",
-        codeSent: "Verification code sent. Check your inbox and spam folder.",
-        verified: "Email verified successfully.",
-        resendWait: "Please wait a moment before requesting another code.",
-        signInSucceeded: "Signed in successfully.",
-        registerSucceeded: "Your account was created and your email was verified.",
-        chooseAvatar: "Choose one of the 20 built-in avatars; gallery images are preview-only for now.",
-        avatarSelected: "Avatar selected", avatarLabel: "Gaming avatar"
+        loginTitle: "Sign in to Fortnite Hub",
+        loginDescription: "Enter your email, choose a name and avatar, and jump in.",
+        changeLanguage: "← Change language", emailLabel: "Email address",
+        displayNameLabel: "Display name", nameRequired: "Enter a name for your profile.",
+        avatarLegend: "Choose your gaming avatar", avatarSelected: "Avatar selected.",
+        loginSubmit: "Enter the site",
+        notice: "This profile is saved only in this browser. Email verification and secure sign-in are not enabled in this version.",
+        back: "← Back to the site", avatarLabel: "Gaming avatar",
+        chooseAvatar: "Choose one of the 20 avatars.",
+        profileSaved: "Welcome! Your profile was saved in this browser.",
+        saveFailed: "Could not save your profile. Check your browser storage."
       },
       de: {
         eyebrow: "Spielerkonto", languageTitle: "Wähle zuerst deine Sprache",
         languageSubtitle: "Wähle eine Sprache, um fortzufahren.", continue: "Weiter",
-        loginTitle: "Bei Fortnite Hub anmelden", registerTitle: "Fortnite-Hub-Konto erstellen",
-        loginDescription: "Melde dich mit deiner E-Mail bei deinem Konto an.",
-        registerDescription: "Gib deine E-Mail ein und wähle einen Gaming-Avatar für dein Profil.",
-        loginMode: "Anmelden", registerMode: "Konto erstellen", changeLanguage: "← Sprache ändern",
-        emailLabel: "E-Mail-Adresse", codeEyebrow: "E-Mail bestätigen", codeTitle: "Gib deinen E-Mail-Code ein",
-        codeSentTo: "Ein Bestätigungscode wurde gesendet an:", codeLabel: "6-stelliger Code",
-        verifyCode: "Code bestätigen", resendCode: "Code erneut senden", changeEmail: "E-Mail ändern",
-        avatarLegend: "Profil-Avatar — 20 zur Auswahl", uploadHelp: "Oder wähle ein Bild aus deiner Galerie. Bilder bis zu 100 MB werden lokal angezeigt und nicht auf dem Server gespeichert.",
-        loginSubmit: "Mit E-Mail anmelden", registerSubmit: "Konto erstellen",
-        notice: "Sobald die E-Mail-Authentifizierung eingerichtet ist, wird zum Anmelden oder Erstellen eines Kontos ein einmaliger Code gesendet.",
-        back: "← Zurück zur Website", uploadLabel: "Bild aus der Galerie auswählen", invalidImage: "Bitte wähle eine gültige Bilddatei aus.",
-        tooLarge: "Das Bild muss kleiner als 100 MB sein.", fileReady: "Bild ausgewählt",
-        authUnavailable: "Der E-Mail-Codeversand ist noch nicht konfiguriert.",
-        sendCodeFailed: "Der Code konnte nicht gesendet werden. Prüfe die E-Mail-Adresse und versuche es erneut.",
-        verifyFailed: "Der Bestätigungscode ist ungültig oder abgelaufen.",
-        codeSent: "Bestätigungscode gesendet. Prüfe Posteingang und Spam-Ordner.",
-        verified: "E-Mail erfolgreich bestätigt.",
-        resendWait: "Bitte warte kurz, bevor du einen neuen Code anforderst.",
-        signInSucceeded: "Erfolgreich angemeldet.",
-        registerSucceeded: "Dein Konto wurde erstellt und deine E-Mail bestätigt.",
-        chooseAvatar: "Wähle einen der 20 integrierten Avatare; Galeriebilder sind vorerst nur eine Vorschau.",
-        avatarSelected: "Avatar ausgewählt", avatarLabel: "Gaming-Avatar"
+        loginTitle: "Bei Fortnite Hub anmelden",
+        loginDescription: "Gib deine E-Mail ein, wähle einen Namen und Avatar und leg los.",
+        changeLanguage: "← Sprache ändern", emailLabel: "E-Mail-Adresse",
+        displayNameLabel: "Anzeigename", nameRequired: "Gib einen Namen für dein Profil ein.",
+        avatarLegend: "Wähle deinen Gaming-Avatar", avatarSelected: "Avatar ausgewählt.",
+        loginSubmit: "Zur Website",
+        notice: "Dieses Profil wird nur in diesem Browser gespeichert. E-Mail-Bestätigung und sichere Anmeldung sind in dieser Version nicht aktiviert.",
+        back: "← Zurück zur Website", avatarLabel: "Gaming-Avatar",
+        chooseAvatar: "Wähle einen der 20 Avatare.",
+        profileSaved: "Willkommen! Dein Profil wurde in diesem Browser gespeichert.",
+        saveFailed: "Dein Profil konnte nicht gespeichert werden. Prüfe den Browserspeicher."
       }
     };
     const avatarGrid = document.getElementById("avatarGrid");
-    const uploadInput = document.getElementById("avatarUpload");
-    const uploadMeta = document.getElementById("uploadMeta");
     const formMessage = document.getElementById("formMessage");
     const languageStep = document.getElementById("languageStep");
     const authCard = document.getElementById("authCard");
-    const codeCard = document.getElementById("codeCard");
-    const codeMessage = document.getElementById("codeMessage");
     const emailInput = document.getElementById("email");
-    const codeInput = document.getElementById("verificationCode");
+    const nameInput = document.getElementById("displayName");
     let activeLang = "fa";
     let chosenLang = null;
-    let accountMode = "login";
     let selectedAvatar = null;
-    let previewUrl = null;
-    let authClient = null;
-    let pendingEmail = "";
-    let resendTimer = null;
-    let resendSeconds = 0;
-    const maxImageBytes = 100 * 1024 * 1024;
     function t(key) { return translations[activeLang][key]; }
 
     function selectAvatar(button, value) {
@@ -259,175 +179,39 @@
       art.className = "avatar-art";
       art.innerHTML = window.FortniteAvatars.getSvg(`preset-${index + 1}`);
       button.append(art);
-      button.addEventListener("click", () => {
-        if (previewUrl) {
-          URL.revokeObjectURL(previewUrl);
-          previewUrl = null;
-          uploadMeta.textContent = "";
-          const plus = document.createElement("span");
-          plus.className = "avatar-art";
-          plus.setAttribute("aria-hidden", "true");
-          plus.textContent = "+";
-          uploadButton.replaceChildren(plus);
-        }
-        selectAvatar(button, `preset-${index + 1}`);
-      });
+      button.addEventListener("click", () => selectAvatar(button, `preset-${index + 1}`));
       avatarGrid.append(button);
     });
-    const uploadButton = document.createElement("button");
-    uploadButton.type = "button";
-    uploadButton.className = "avatar-option is-upload";
-    uploadButton.setAttribute("aria-pressed", "false");
-    uploadButton.setAttribute("aria-label", t("uploadLabel"));
-    uploadButton.title = t("uploadLabel");
-    uploadButton.innerHTML = '<span class="avatar-art" aria-hidden="true">+</span>';
-    uploadButton.addEventListener("click", () => uploadInput.click());
-    avatarGrid.append(uploadButton);
 
-    uploadInput.addEventListener("change", () => {
-      const file = uploadInput.files?.[0];
-      uploadInput.value = "";
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        formMessage.textContent = t("invalidImage");
-        return;
-      }
-      if (file.size > maxImageBytes) {
-        formMessage.textContent = t("tooLarge");
-        return;
-      }
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = URL.createObjectURL(file);
-      const image = document.createElement("img");
-      image.src = previewUrl;
-      image.alt = t("uploadLabel");
-      uploadButton.replaceChildren(image);
-      uploadMeta.textContent = `${t("fileReady")}: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
-      selectAvatar(uploadButton, "uploaded-preview");
-    });
-
-    async function getAuthClient() {
-      const config = window.FORTNITE_AUTH_CONFIG;
-      if (!config?.url || !config?.anonKey) throw new Error(t("authUnavailable"));
-      let projectUrl;
-      try {
-        projectUrl = new URL(config.url);
-      } catch {
-        throw new Error(t("authUnavailable"));
-      }
-      if (projectUrl.protocol !== "https:" && projectUrl.hostname !== "localhost") {
-        throw new Error(t("authUnavailable"));
-      }
-      if (!authClient) {
-        const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-        authClient = createClient(config.url, config.anonKey);
-      }
-      return authClient;
-    }
-
-    async function sendVerificationCode(isResend = false) {
-      const email = isResend ? pendingEmail : emailInput.value.trim();
-      if (!isResend && !emailInput.reportValidity()) return;
-      if (accountMode === "register" && (!selectedAvatar || selectedAvatar === "uploaded-preview")) {
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!selectedAvatar) {
         formMessage.textContent = t("chooseAvatar");
-        document.getElementById("avatarField").scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
-      const submit = document.querySelector("#loginForm .submit");
-      submit.disabled = true;
-      formMessage.textContent = "";
       try {
-        const client = await getAuthClient();
-        const { error } = await client.auth.signInWithOtp({
-          email,
-          options: {
-            shouldCreateUser: accountMode === "register",
-            ...(accountMode === "register" ? { data: { avatar: selectedAvatar } } : {})
-          }
-        });
-        if (error) throw error;
-        pendingEmail = email;
-        if (!isResend) {
-          document.getElementById("sentEmail").textContent = email;
-          authCard.hidden = true;
-          codeCard.hidden = false;
-          codeInput.value = "";
-        }
-        codeMessage.textContent = t("codeSent");
-        codeInput.focus();
-        startResendCooldown();
-      } catch (error) {
-        console.error("Email code request failed:", error);
-        (isResend ? codeMessage : formMessage).textContent = error.message || t("sendCodeFailed");
-      } finally {
-        submit.disabled = false;
-      }
-    }
-
-    function startResendCooldown() {
-      const resendButton = document.getElementById("resendCode");
-      window.clearInterval(resendTimer);
-      resendSeconds = 30;
-      resendButton.disabled = true;
-      resendButton.textContent = `${t("resendCode")} (${resendSeconds})`;
-      resendTimer = window.setInterval(() => {
-        resendSeconds -= 1;
-        if (resendSeconds <= 0) {
-          window.clearInterval(resendTimer);
-          resendTimer = null;
-          resendButton.disabled = false;
-          resendButton.textContent = t("resendCode");
+        const profile = {
+          email: emailInput.value.trim().toLowerCase(),
+          name: nameInput.value.trim(),
+          avatar: selectedAvatar
+        };
+        if (!profile.name) {
+          formMessage.textContent = t("nameRequired");
+          nameInput.focus();
           return;
         }
-        resendButton.textContent = `${t("resendCode")} (${resendSeconds})`;
-      }, 1000);
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      await sendVerificationCode();
-    });
-    document.getElementById("resendCode").addEventListener("click", () => {
-      if (!resendSeconds) sendVerificationCode(true);
-    });
-    document.getElementById("codeForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      if (!/^\d{6}$/.test(codeInput.value.trim())) {
-        codeMessage.textContent = t("verifyFailed");
-        return;
-      }
-      const verifyButton = document.getElementById("verifyButton");
-      verifyButton.disabled = true;
-      codeMessage.textContent = "";
-      try {
-        const client = await getAuthClient();
-        const { data, error } = await client.auth.verifyOtp({
-          email: pendingEmail,
-          token: codeInput.value.trim(),
-          type: "email"
-        });
-        if (error) throw error;
-        if (!data.session) throw new Error(t("verifyFailed"));
-        codeMessage.textContent = t(accountMode === "register" ? "registerSucceeded" : "signInSucceeded");
-        window.setTimeout(() => window.location.replace("index.html"), 900);
+        localStorage.setItem("fortniteHubProfile", JSON.stringify(profile));
+        try {
+          sessionStorage.setItem("fortniteHubProfileNew", "1");
+        } catch {
+          // Profile storage still works; only the one-time arrival animation is skipped.
+        }
+        formMessage.textContent = t("profileSaved");
+        window.setTimeout(() => window.location.assign("index.html"), 450);
       } catch (error) {
-        console.error("Email code verification failed:", error);
-        codeMessage.textContent = error.message || t("verifyFailed");
-      } finally {
-        verifyButton.disabled = false;
+        console.error("Could not save local profile:", error);
+        formMessage.textContent = t("saveFailed");
       }
-    });
-    document.getElementById("changeEmail").addEventListener("click", () => {
-      window.clearInterval(resendTimer);
-      resendTimer = null;
-      codeCard.hidden = true;
-      authCard.hidden = false;
-      codeMessage.textContent = "";
-      document.getElementById("codeForm").hidden = false;
-      document.querySelector(".code-actions").hidden = false;
-      document.getElementById("resendCode").disabled = false;
-      document.getElementById("resendCode").textContent = t("resendCode");
-      emailInput.focus();
     });
 
     document.querySelectorAll(".language-choice").forEach(button => {
@@ -448,19 +232,6 @@
       authCard.hidden = true;
       languageStep.hidden = false;
     });
-    document.querySelectorAll("[data-mode]").forEach(button => {
-      button.addEventListener("click", () => setMode(button.dataset.mode));
-    });
-    function setMode(mode) {
-      accountMode = mode === "register" ? "register" : "login";
-      const registering = accountMode === "register";
-      document.getElementById("pageTitle").textContent = t(registering ? "registerTitle" : "loginTitle");
-      document.querySelector(".auth-card .subtitle").textContent = t(registering ? "registerDescription" : "loginDescription");
-      document.querySelector('[data-i18n="loginSubmit"]').textContent = t(registering ? "registerSubmit" : "loginSubmit");
-      document.getElementById("avatarField").hidden = !registering;
-      document.querySelectorAll("[data-mode]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.mode === accountMode)));
-      formMessage.textContent = "";
-    }
     function setLanguage(lang) {
       activeLang = translations[lang] ? lang : "fa";
       document.documentElement.lang = activeLang;
@@ -469,19 +240,11 @@
         element.textContent = t(element.dataset.i18n);
       });
       avatarGrid.querySelectorAll(".avatar-option").forEach((option, index) => {
-        const label = index === 20 ? t("uploadLabel") : `${t("avatarLabel")} ${index + 1}`;
+        const label = `${t("avatarLabel")} ${index + 1}`;
         option.setAttribute("aria-label", label);
         option.title = label;
       });
-      if (resendSeconds > 0) {
-        document.getElementById("resendCode").textContent = `${t("resendCode")} (${resendSeconds})`;
-      }
-      setMode(accountMode);
     }
-    setMode("login");
-    window.addEventListener("beforeunload", () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    });
   </script>
 </body>
 </html>
