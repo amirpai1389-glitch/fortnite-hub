@@ -16,3 +16,8 @@ Supabase project is configured:
 
 The client uses Supabase's `signInWithOtp` and `verifyOtp` APIs. Enable Row Level
 Security for any tables added later; the browser key is public by design.
+
+After code verification, the page returns to the home page and shows the
+account's selected built-in gaming avatar in the navigation bar. Gallery image
+selection is currently preview-only; registration requires one of the built-in
+avatars so the profile can be persisted in Supabase user metadata.

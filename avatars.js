@@ -1,0 +1,40 @@
+(() => {
+  const colors = [
+    ["#09c6f9","#2457ff"],["#ff4d6d","#8b1e69"],["#7ce38b","#168f83"],["#ffb84d","#ed5d28"],
+    ["#bc7bff","#652ee6"],["#f2e85c","#e78a20"],["#58e1d5","#2777bb"],["#ff7ac8","#872fa8"],
+    ["#c4f06a","#399548"],["#ff746d","#b62844"],["#7cbbff","#3950b9"],["#ffd36e","#a75c2f"],
+    ["#66f0a3","#127e6a"],["#d69cff","#6132b5"],["#ff9b55","#b93826"],["#6de3ff","#225aa8"],
+    ["#f5a6bf","#a43276"],["#b6f26e","#48802b"],["#8b9cff","#3438a5"],["#f8c56d","#975321"]
+  ];
+
+  function getSvg(avatarId) {
+    const match = /^preset-(\d{1,2})$/.exec(avatarId || "");
+    const index = match ? Math.min(Math.max(Number(match[1]) - 1, 0), colors.length - 1) : 0;
+    const [primary, secondary] = colors[index];
+    const crest = [
+      '<path d="M48 13 54 25H42z"/>',
+      '<circle cx="48" cy="19" r="5"/>',
+      '<path d="m48 13 2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z"/>',
+      '<path d="M43 14h10v10H43z"/>'
+    ][index % 4];
+    const eyes = index % 2
+      ? '<path d="m39 49 6-3 3 2-6 4zm12-1 3-2 6 3-3 3z" fill="#70f4ff"/>'
+      : '<path d="M37 48h9v4h-9zm13 0h9v4h-9z" fill="#70f4ff"/>';
+    const side = index % 2
+      ? `<path d="m26 36-8-7 2 15" fill="${secondary}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`
+      : `<path d="m70 36 8-7-2 15" fill="${secondary}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
+    return `<svg viewBox="0 0 96 96" role="img" aria-label="Gaming avatar">
+      <defs><linearGradient id="avatar-${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${primary}"/><stop offset="1" stop-color="${secondary}"/></linearGradient></defs>
+      <circle cx="48" cy="48" r="46" fill="url(#avatar-${index})"/>
+      <path d="M19 48 26 29 40 20h16l14 9 7 19-5 24-12 9H36l-12-9z" fill="#121a29" stroke="#e9f4ff" stroke-width="2.5"/>
+      <path d="m27 43 7-12 14-7 14 7 7 12-5 17-9 8H41l-9-8z" fill="${primary}" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+      <path d="M31 45 42 39h12l11 6-4 12-8 5h-10l-8-5z" fill="#101722"/>
+      ${eyes}
+      <path d="M42 66h12l5 8H37z" fill="${secondary}" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>
+      <g fill="#fff">${crest}</g>
+      ${side}
+    </svg>`;
+  }
+
+  window.FortniteAvatars = Object.freeze({ count: colors.length, getSvg });
+})();
