@@ -27,11 +27,24 @@
     .welcome-sub { min-height: 2.4em; margin: 0 0 30px; color: #c4ccd7; font-size: 1.1rem; line-height: 1.7; }
     .welcome-btn { display: inline-block; padding: 15px 38px; border-radius: 999px; background: linear-gradient(90deg,#00aee0,#7b2ff7); text-decoration: none; font-weight: 700; box-shadow: 0 8px 30px #00d4ff55; transition: transform .2s; }
     .welcome-btn:hover { transform: translateY(-3px); }
+    .explore-section { padding-top: 68px; text-align: center; }
+    .explore-intro { max-width: 720px; margin: 0 auto 30px; }
+    .explore-intro p { margin: 12px 0 0; color: #aeb8c6; line-height: 1.8; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .choice-card { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; border: 1px solid #ffffff12; border-radius: 18px; background: linear-gradient(145deg,#151e2b,#10151f); text-align: center; text-decoration: none; transition: transform .2s,border-color .2s,background .2s; }
+    .choice-card:hover, .choice-card:focus-visible { transform: translateY(-4px); border-color: #00d4ff70; background: linear-gradient(145deg,#17283a,#151626); }
+    .choice-icon { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid #00d4ff40; border-radius: 16px; background: #00d4ff10; font-size: 1.6rem; }
+    .choice-card strong { font-size: 1.05rem; }
+    .choice-card span:last-child { color: #9da9b8; font-size: .88rem; line-height: 1.6; }
+    .community-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; max-width: 860px; margin: auto; padding: 28px; border: 1px solid #ffffff12; border-radius: 18px; background: linear-gradient(120deg,#151e2b,#19162a); }
+    .community-card .choice-icon { width: 64px; height: 64px; }
+    .community-card h2 { margin-bottom: 8px; }
+    .community-card p { margin: 0; color: #aeb8c6; line-height: 1.8; }
     .lang-indicator { position: absolute; bottom: 34px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
     .lang-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffffff40; }
     .lang-dot.active { background: #00d4ff; }
     .content-section { max-width: 1300px; margin: auto; padding: 78px 24px; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .section-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; text-align: center; }
     h2 { margin: 0; font-size: clamp(1.5rem,3vw,2rem); }
     .badge { padding: 7px 15px; border: 1px solid #00d4ff55; border-radius: 999px; background: #1a2230; color: #00d4ff; font-size: .85rem; font-weight: 600; }
     .shop-grid, .season-timeline { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 18px; }
@@ -74,6 +87,9 @@
       .sign-out { padding: 6px 8px; }
       .content-section { padding: 58px 16px; }
       .shop-grid { grid-template-columns: repeat(auto-fill,minmax(155px,1fr)); gap: 12px; }
+      .choice-grid { grid-template-columns: 1fr; gap: 12px; }
+      .choice-card { min-height: 145px; }
+      .community-card { grid-template-columns: 1fr; justify-items: center; padding: 22px; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -99,10 +115,34 @@
       <div class="welcome-content">
         <h1 class="welcome-title"><span id="welcomeTitle">به هاب فورتنایت خوش آمدید</span></h1>
         <p class="welcome-sub" id="welcomeSub">منبع روزانه شما برای آیتم‌شاپ و تاریخچه فصل‌ها.</p>
-        <a href="login.html" class="welcome-btn">ورود / ساخت حساب</a>
+        <a href="#explore" class="welcome-btn">انتخاب بخش</a>
       </div>
       <div class="lang-indicator" aria-hidden="true">
         <span class="lang-dot active"></span><span class="lang-dot"></span><span class="lang-dot"></span>
+      </div>
+    </section>
+
+    <section id="explore" class="content-section explore-section">
+      <div class="explore-intro">
+        <h2>از کجا شروع کنیم؟</h2>
+        <p>خوش اومدی به جمع فورتنایت‌بازها! این هاب رو ساختیم تا آیتم‌شاپ و داستان فصل‌ها رو راحت پیدا کنی؛ هر بخشی دوست داری انتخاب کن و بزن بریم.</p>
+      </div>
+      <div class="choice-grid">
+        <a class="choice-card" href="#shop">
+          <span class="choice-icon" aria-hidden="true">🛒</span>
+          <strong>آیتم‌شاپ امروز</strong>
+          <span>اسکین‌ها و آیتم‌های امروز رو ببین.</span>
+        </a>
+        <a class="choice-card" href="#seasons">
+          <span class="choice-icon" aria-hidden="true">📜</span>
+          <strong>تاریخچهٔ فصل‌ها</strong>
+          <span>از فصل‌های قدیمی تا فصل‌های جدید مرور کن.</span>
+        </a>
+        <a class="choice-card" href="#community">
+          <span class="choice-icon" aria-hidden="true">🎮</span>
+          <strong>دربارهٔ هاب</strong>
+          <span>با هدف این جمع دوستانه بیشتر آشنا شو.</span>
+        </a>
       </div>
     </section>
 
@@ -122,6 +162,16 @@
         <span class="badge">فصل‌های ۱ تا ۷</span>
       </div>
       <div class="season-timeline" id="seasonTimeline"></div>
+    </section>
+
+    <section id="community" class="content-section">
+      <div class="community-card">
+        <span class="choice-icon" aria-hidden="true">💙</span>
+        <div>
+          <h2>یه هاب برای گپ‌های فورتنایتی</h2>
+          <p>هدف اینجاست: اطلاعات آیتم‌شاپ و فصل‌ها رو یک‌جا داشته باشیم و کنار هم از بازی‌ای که دوست داریم حرف بزنیم. فعلاً این صفحه راهنمای هابه؛ امکانات گفت‌وگوی کاربران هنوز اضافه نشده.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -166,9 +216,9 @@
     initializeProfile();
 
     const welcomeTexts = [
-      { lang: "en", title: "Welcome to Fortnite Hub", sub: "Your daily source for the Item Shop and season history." },
-      { lang: "de", title: "Willkommen bei Fortnite Hub", sub: "Ihre tägliche Quelle für den Item-Shop und die Saisonhistorie." },
-      { lang: "fa", title: "به هاب فورتنایت خوش آمدید", sub: "منبع روزانه شما برای آیتم‌شاپ و تاریخچه فصل‌ها." }
+      { lang: "en", title: "Welcome to the Fortnite crew!", sub: "Find today's Item Shop, explore past seasons, and enjoy the game together." },
+      { lang: "de", title: "Willkommen in der Fortnite-Runde!", sub: "Entdecke den heutigen Item-Shop und frühere Saisons – schön, dass du da bist." },
+      { lang: "fa", title: "خوش اومدی به جمع فورتنایت‌بازها!", sub: "آیتم‌شاپ امروز و داستان فصل‌ها رو پیدا کن و از بازی کنار هم لذت ببریم." }
     ];
     let langIndex = 0;
     const titleEl = document.getElementById("welcomeTitle");
