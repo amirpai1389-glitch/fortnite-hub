@@ -16,17 +16,26 @@
     .topbar { width: min(1120px,100%); margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.4px; background: linear-gradient(90deg,#00d4ff,#9b64ff); color: transparent; background-clip: text; }
     .language-picker { display: flex; gap: 8px; }
-    .language-picker button { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #ffffff19; border-radius: 12px; background: #111925; color: #b7c1ce; font: inherit; cursor: pointer; transition: .2s; }
-    .language-picker button[aria-pressed="true"], .language-picker button:hover { border-color: #00d4ff80; background: #112432; color: #fff; }
+    .language-picker button, .language-choice { display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #ffffff19; border-radius: 12px; background: #111925; color: #b7c1ce; font: inherit; cursor: pointer; transition: .2s; }
+    .language-picker button[aria-pressed="true"], .language-picker button:hover, .language-choice:hover, .language-choice[aria-pressed="true"] { border-color: #00d4ff80; background: #112432; color: #fff; }
     .flag { font-size: 1.1rem; line-height: 1; }
     main { width: min(1120px,100%); margin: 24px auto 60px; padding: 0 24px; }
     .card { max-width: 760px; margin: auto; padding: clamp(24px,5vw,46px); border: 1px solid #ffffff15; border-radius: 24px; background: linear-gradient(145deg,#141c29f5,#10151ff5); box-shadow: 0 28px 90px #0007; }
+    .language-step { max-width: 600px; }
+    .language-options { display: grid; gap: 12px; margin: 24px 0; }
+    .language-choice { width: 100%; padding: 16px 18px; text-align: start; font-weight: 600; }
+    .language-choice .flag { font-size: 1.5rem; }
+    .language-choice[aria-pressed="true"] { box-shadow: 0 0 0 3px #00d4ff20; }
+    .continue { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .continue:disabled { opacity: .45; cursor: not-allowed; }
+    .auth-card[hidden], .language-step[hidden] { display: none; }
     .eyebrow { margin: 0 0 10px; color: #00d4ff; font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
     h1 { margin: 0 0 10px; font-size: clamp(1.8rem,5vw,2.4rem); }
     .subtitle { margin: 0 0 26px; color: #9da9b8; line-height: 1.8; }
     .field { display: grid; gap: 8px; margin: 18px 0; }
+    .field[hidden], fieldset[hidden] { display: none; }
     label, legend { color: #d7dfe9; font-size: .92rem; font-weight: 600; }
-    input[type="email"], input[type="password"] { width: 100%; padding: 13px 15px; border: 1px solid #ffffff20; border-radius: 12px; outline: none; background: #0c121c; color: #f2f5f8; font: inherit; }
+    input[type="email"], input[name="password"], input[name="confirmPassword"] { width: 100%; padding: 13px 15px; border: 1px solid #ffffff20; border-radius: 12px; outline: none; background: #0c121c; color: #f2f5f8; font: inherit; }
     input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; }
     input::placeholder { color: #637083; }
     .password-wrap { position: relative; }
@@ -38,7 +47,8 @@
     .avatar-option { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(145deg,#1a2535,#101722); cursor: pointer; transition: transform .18s,border-color .18s; }
     .avatar-option:hover { transform: translateY(-2px); }
     .avatar-option[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
-    .avatar-art { font-size: clamp(1.3rem,4vw,2rem); filter: drop-shadow(0 3px 4px #0006); }
+    .avatar-art { display: block; width: 86%; height: 86%; filter: drop-shadow(0 3px 4px #0006); }
+    .avatar-art svg { display: block; width: 100%; height: 100%; }
     .avatar-option.is-upload { color: #00d4ff; font-size: 1.5rem; }
     .avatar-option.is-upload .avatar-art { display: none; }
     .avatar-option img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
@@ -46,15 +56,17 @@
     .upload-help { margin: 0; color: #7f8b9b; font-size: .82rem; line-height: 1.7; }
     .submit { width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: white; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 9px 28px #00bde033; }
     .submit:hover { filter: brightness(1.1); }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 8px; padding: 5px; border-radius: 13px; background: #0c121c; }
+    .mode-button { padding: 10px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #9da9b8; font: inherit; cursor: pointer; }
+    .mode-button[aria-pressed="true"] { border-color: #00d4ff55; background: #112432; color: #fff; }
+    .change-language { padding: 0; border: 0; background: transparent; color: #8d9bac; font: inherit; font-size: .84rem; cursor: pointer; }
+    .change-language:hover { color: #00d4ff; }
     .notice { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #ffc85755; border-radius: 12px; background: #ffc8570d; color: #e8c77d; font-size: .82rem; line-height: 1.7; }
     .message { min-height: 1.5em; margin: 12px 0 0; color: #71d7ff; font-size: .9rem; }
     .back { display: inline-block; margin-top: 22px; color: #9da9b8; font-size: .9rem; text-decoration: none; }
     .back:hover { color: #00d4ff; }
     @media (max-width: 650px) {
       .topbar { padding: 17px 16px; }
-      .language-picker { gap: 5px; }
-      .language-picker button { padding: 8px; font-size: .8rem; }
-      .language-picker .language-name { display: none; }
       main { margin-top: 12px; padding: 0 14px; }
       .card { border-radius: 19px; }
       .avatar-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
@@ -65,17 +77,28 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">FORTNITE HUB</a>
-    <div class="language-picker" role="group" aria-label="Language">
-      <button type="button" data-lang="fa" aria-pressed="true"><span class="flag" aria-hidden="true">🇮🇷</span><span class="language-name">فارسی</span></button>
-      <button type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button>
-      <button type="button" data-lang="de" aria-pressed="false"><span class="flag" aria-hidden="true">🇩🇪</span><span class="language-name">Deutsch</span></button>
-    </div>
   </header>
   <main>
-    <section class="card" aria-labelledby="pageTitle">
+    <section class="card language-step" id="languageStep" aria-labelledby="languageTitle">
       <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
-      <h1 id="pageTitle" data-i18n="title">ورود به Fortnite Hub</h1>
-      <p class="subtitle" data-i18n="subtitle">با ایمیلت وارد شو و آواتار دلخواهت را برای پروفایل انتخاب کن.</p>
+      <h1 id="languageTitle" data-i18n="languageTitle">اول زبانت را انتخاب کن</h1>
+      <p class="subtitle" data-i18n="languageSubtitle">برای ادامه، زبان موردنظرت را انتخاب کن.</p>
+      <div class="language-options" role="group" aria-label="Language selection">
+        <button class="language-choice" type="button" data-lang="fa" aria-pressed="false"><span class="flag" aria-hidden="true">🇮🇷</span>فارسی</button>
+        <button class="language-choice" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇬🇧</span>English</button>
+        <button class="language-choice" type="button" data-lang="de" aria-pressed="false"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</button>
+      </div>
+      <button id="continueButton" class="continue" type="button" disabled data-i18n="continue">ادامه</button>
+    </section>
+    <section class="card auth-card" id="authCard" aria-labelledby="pageTitle" hidden>
+      <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
+      <h1 id="pageTitle" data-i18n="loginTitle">ورود به Fortnite Hub</h1>
+      <p class="subtitle" data-i18n="loginDescription">با ایمیلت وارد حساب کاربری‌ات شو.</p>
+      <div class="mode-switch" role="group" aria-label="Account action">
+        <button type="button" class="mode-button" data-mode="login" aria-pressed="true" data-i18n="loginMode">ورود</button>
+        <button type="button" class="mode-button" data-mode="register" aria-pressed="false" data-i18n="registerMode">ثبت‌نام</button>
+      </div>
+      <button class="change-language" id="changeLanguage" type="button" data-i18n="changeLanguage">← تغییر زبان</button>
       <form id="loginForm">
         <div class="field">
           <label for="email" data-i18n="emailLabel">آدرس ایمیل</label>
@@ -85,16 +108,23 @@
           <label for="password" data-i18n="passwordLabel">رمز عبور</label>
           <div class="password-wrap">
             <input id="password" name="password" type="password" autocomplete="current-password" required>
-            <button id="togglePassword" class="toggle-password" type="button" aria-pressed="false" data-i18n="showPassword">نمایش</button>
+            <button id="togglePassword" class="toggle-password" type="button" aria-pressed="false" data-password-toggle data-i18n="showPassword">نمایش</button>
           </div>
         </div>
-        <fieldset>
+        <div class="field" id="confirmField" hidden>
+          <label for="confirmPassword" data-i18n="confirmLabel">تکرار رمز عبور</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+            <button class="toggle-password" type="button" aria-pressed="false" data-password-toggle data-i18n="showPassword">نمایش</button>
+          </div>
+        </div>
+        <fieldset id="avatarField" class="avatar-section" hidden>
           <legend data-i18n="avatarLegend">آواتار پروفایل — ۲۰ انتخاب</legend>
           <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection"></div>
           <p class="upload-meta" id="uploadMeta" aria-live="polite"></p>
           <p class="upload-help" data-i18n="uploadHelp">یا تصویر خودت را از گالری انتخاب کن. فرمت‌های تصویر تا سقف ۱۰۰ مگابایت پشتیبانی می‌شوند.</p>
         </fieldset>
-        <button class="submit" type="submit" data-i18n="submit">ورود با ایمیل</button>
+        <button class="submit" type="submit" data-i18n="loginSubmit">ورود با ایمیل</button>
         <p class="message" id="formMessage" role="status" aria-live="polite"></p>
       </form>
       <p class="notice" data-i18n="notice">این صفحه فعلاً نمایشی است؛ ورود واقعی تا اتصال امن به سرویس احراز هویت فعال نیست. اطلاعات ورود به هیچ سروری ارسال نمی‌شود و تصویر انتخابی فقط برای پیش‌نمایش در همین صفحه استفاده می‌شود.</p>
@@ -105,48 +135,84 @@
   <script>
     const translations = {
       fa: {
-        eyebrow: "حساب بازیکن", title: "ورود به Fortnite Hub",
-        subtitle: "با ایمیلت وارد شو و آواتار دلخواهت را برای پروفایل انتخاب کن.",
-        emailLabel: "آدرس ایمیل", passwordLabel: "رمز عبور", showPassword: "نمایش", hidePassword: "پنهان",
+        eyebrow: "حساب بازیکن", languageTitle: "اول زبانت را انتخاب کن",
+        languageSubtitle: "برای ادامه، زبان موردنظرت را انتخاب کن.", continue: "ادامه",
+        loginTitle: "ورود به Fortnite Hub", registerTitle: "ساخت حساب Fortnite Hub",
+        loginDescription: "با ایمیلت وارد حساب کاربری‌ات شو.",
+        registerDescription: "ایمیلت را وارد کن و یک آواتار گیمینگ برای پروفایلت انتخاب کن.",
+        loginMode: "ورود", registerMode: "ثبت‌نام", changeLanguage: "← تغییر زبان",
+        emailLabel: "آدرس ایمیل", passwordLabel: "رمز عبور", confirmLabel: "تکرار رمز عبور", showPassword: "نمایش", hidePassword: "پنهان",
         avatarLegend: "آواتار پروفایل — ۲۰ انتخاب", uploadHelp: "یا تصویر خودت را از گالری انتخاب کن. فرمت‌های تصویر تا سقف ۱۰۰ مگابایت پشتیبانی می‌شوند.",
-        submit: "ورود با ایمیل",
+        loginSubmit: "ورود با ایمیل", registerSubmit: "ساخت حساب",
         notice: "این صفحه فعلاً نمایشی است؛ ورود واقعی تا اتصال امن به سرویس احراز هویت فعال نیست. اطلاعات ورود به هیچ سروری ارسال نمی‌شود و تصویر انتخابی فقط برای پیش‌نمایش در همین صفحه استفاده می‌شود.",
         back: "← بازگشت به سایت", uploadLabel: "انتخاب تصویر از گالری", invalidImage: "لطفاً یک فایل تصویری معتبر انتخاب کن.",
         tooLarge: "حجم تصویر باید کمتر از ۱۰۰ مگابایت باشد.", fileReady: "تصویر انتخاب شد",
         authUnavailable: "ورود واقعی هنوز راه‌اندازی نشده است؛ اطلاعاتت ارسال یا ذخیره نشد.",
-        avatarSelected: "آواتار انتخاب شد", avatarLabel: "آواتار شماره"
+        registerUnavailable: "ثبت‌نام واقعی هنوز راه‌اندازی نشده است؛ اطلاعاتت ارسال یا ذخیره نشد.",
+        shortPassword: "رمز عبور باید حداقل ۸ نویسه باشد.",
+        passwordMismatch: "رمزهای عبور با هم مطابقت ندارند.",
+        chooseAvatar: "برای ساخت حساب، یک آواتار انتخاب کن.",
+        avatarSelected: "آواتار انتخاب شد", avatarLabel: "آواتار گیمینگ شماره"
       },
       en: {
-        eyebrow: "Player account", title: "Sign in to Fortnite Hub",
-        subtitle: "Sign in with your email and choose an avatar for your profile.",
-        emailLabel: "Email address", passwordLabel: "Password", showPassword: "Show", hidePassword: "Hide",
+        eyebrow: "Player account", languageTitle: "Choose your language first",
+        languageSubtitle: "Select a language to continue.", continue: "Continue",
+        loginTitle: "Sign in to Fortnite Hub", registerTitle: "Create your Fortnite Hub account",
+        loginDescription: "Sign in to your account with your email.",
+        registerDescription: "Enter your email and choose a gaming avatar for your profile.",
+        loginMode: "Sign in", registerMode: "Create account", changeLanguage: "← Change language",
+        emailLabel: "Email address", passwordLabel: "Password", confirmLabel: "Confirm password", showPassword: "Show", hidePassword: "Hide",
         avatarLegend: "Profile avatar — choose from 20", uploadHelp: "Or pick an image from your gallery. Image files up to 100 MB are supported.",
-        submit: "Sign in with email",
+        loginSubmit: "Sign in with email", registerSubmit: "Create account",
         notice: "This page is a frontend demo. Real sign-in stays disabled until a secure authentication service is connected. Credentials are not sent to any server, and your selected image is only previewed on this page.",
         back: "← Back to the site", uploadLabel: "Choose an image from your gallery", invalidImage: "Please choose a valid image file.",
         tooLarge: "The image must be smaller than 100 MB.", fileReady: "Image selected",
         authUnavailable: "Sign-in is not set up yet; your credentials were not sent or saved.",
-        avatarSelected: "Avatar selected", avatarLabel: "Avatar number"
+        registerUnavailable: "Registration is not set up yet; your credentials were not sent or saved.",
+        shortPassword: "Password must be at least 8 characters.",
+        passwordMismatch: "Passwords do not match.",
+        chooseAvatar: "Choose an avatar to create your account.",
+        avatarSelected: "Avatar selected", avatarLabel: "Gaming avatar"
       },
       de: {
-        eyebrow: "Spielerkonto", title: "Bei Fortnite Hub anmelden",
-        subtitle: "Melde dich mit deiner E-Mail an und wähle einen Avatar für dein Profil.",
-        emailLabel: "E-Mail-Adresse", passwordLabel: "Passwort", showPassword: "Anzeigen", hidePassword: "Ausblenden",
+        eyebrow: "Spielerkonto", languageTitle: "Wähle zuerst deine Sprache",
+        languageSubtitle: "Wähle eine Sprache, um fortzufahren.", continue: "Weiter",
+        loginTitle: "Bei Fortnite Hub anmelden", registerTitle: "Fortnite-Hub-Konto erstellen",
+        loginDescription: "Melde dich mit deiner E-Mail bei deinem Konto an.",
+        registerDescription: "Gib deine E-Mail ein und wähle einen Gaming-Avatar für dein Profil.",
+        loginMode: "Anmelden", registerMode: "Konto erstellen", changeLanguage: "← Sprache ändern",
+        emailLabel: "E-Mail-Adresse", passwordLabel: "Passwort", confirmLabel: "Passwort bestätigen", showPassword: "Anzeigen", hidePassword: "Ausblenden",
         avatarLegend: "Profil-Avatar — 20 zur Auswahl", uploadHelp: "Oder wähle ein Bild aus deiner Galerie. Bilddateien bis zu 100 MB werden unterstützt.",
-        submit: "Mit E-Mail anmelden",
+        loginSubmit: "Mit E-Mail anmelden", registerSubmit: "Konto erstellen",
         notice: "Diese Seite ist derzeit eine Frontend-Demo. Die echte Anmeldung bleibt deaktiviert, bis ein sicherer Authentifizierungsdienst verbunden ist. Zugangsdaten werden an keinen Server gesendet; dein Bild wird nur hier als Vorschau angezeigt.",
         back: "← Zurück zur Website", uploadLabel: "Bild aus der Galerie auswählen", invalidImage: "Bitte wähle eine gültige Bilddatei aus.",
         tooLarge: "Das Bild muss kleiner als 100 MB sein.", fileReady: "Bild ausgewählt",
         authUnavailable: "Die Anmeldung ist noch nicht eingerichtet; deine Zugangsdaten wurden weder gesendet noch gespeichert.",
-        avatarSelected: "Avatar ausgewählt", avatarLabel: "Avatar Nummer"
+        registerUnavailable: "Die Registrierung ist noch nicht eingerichtet; deine Zugangsdaten wurden weder gesendet noch gespeichert.",
+        shortPassword: "Das Passwort muss mindestens 8 Zeichen lang sein.",
+        passwordMismatch: "Die Passwörter stimmen nicht überein.",
+        chooseAvatar: "Wähle einen Avatar, um dein Konto zu erstellen.",
+        avatarSelected: "Avatar ausgewählt", avatarLabel: "Gaming-Avatar"
       }
     };
-    const avatarEmojis = ["🦊","🐼","🐸","🐯","🐺","🦁","🐨","🐙","🦄","🐲","🦉","🐵","🐧","🐻","🦖","🐱","🐰","🦋","🐢","👾"];
+    const avatarColors = [
+      ["#09c6f9","#2457ff"],["#ff4d6d","#8b1e69"],["#7ce38b","#168f83"],["#ffb84d","#ed5d28"],
+      ["#bc7bff","#652ee6"],["#f2e85c","#e78a20"],["#58e1d5","#2777bb"],["#ff7ac8","#872fa8"],
+      ["#c4f06a","#399548"],["#ff746d","#b62844"],["#7cbbff","#3950b9"],["#ffd36e","#a75c2f"],
+      ["#66f0a3","#127e6a"],["#d69cff","#6132b5"],["#ff9b55","#b93826"],["#6de3ff","#225aa8"],
+      ["#f5a6bf","#a43276"],["#b6f26e","#48802b"],["#8b9cff","#3438a5"],["#f8c56d","#975321"]
+    ];
     const avatarGrid = document.getElementById("avatarGrid");
     const uploadInput = document.getElementById("avatarUpload");
     const uploadMeta = document.getElementById("uploadMeta");
     const formMessage = document.getElementById("formMessage");
+    const languageStep = document.getElementById("languageStep");
+    const authCard = document.getElementById("authCard");
+    const passwordInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirmPassword");
     let activeLang = "fa";
+    let chosenLang = null;
+    let accountMode = "login";
     let selectedAvatar = null;
     let previewUrl = null;
     const maxImageBytes = 100 * 1024 * 1024;
@@ -157,7 +223,33 @@
       selectedAvatar = value;
       formMessage.textContent = t("avatarSelected");
     }
-    avatarEmojis.forEach((emoji, index) => {
+    function makeGamingAvatar(index, [primary, secondary]) {
+      const crest = [
+        '<path d="M48 13 54 25H42z"/>',
+        '<circle cx="48" cy="19" r="5"/>',
+        '<path d="m48 13 2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z"/>',
+        '<path d="M43 14h10v10H43z"/>'
+      ][index % 4];
+      const eyes = index % 2
+        ? '<path d="m39 49 6-3 3 2-6 4zm12-1 3-2 6 3-3 3z" fill="#70f4ff"/>'
+        : '<path d="M37 48h9v4h-9zm13 0h9v4h-9z" fill="#70f4ff"/>';
+      const side = index % 2
+        ? '<path d="m26 36-8-7 2 15" fill="' + secondary + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
+        : '<path d="m70 36 8-7-2 15" fill="' + secondary + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+      return `<svg viewBox="0 0 96 96" role="img" aria-hidden="true">
+        <defs><linearGradient id="avatar-${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${primary}"/><stop offset="1" stop-color="${secondary}"/></linearGradient></defs>
+        <circle cx="48" cy="48" r="46" fill="url(#avatar-${index})"/>
+        <path d="M19 48 26 29 40 20h16l14 9 7 19-5 24-12 9H36l-12-9z" fill="#121a29" stroke="#e9f4ff" stroke-width="2.5"/>
+        <path d="m27 43 7-12 14-7 14 7 7 12-5 17-9 8H41l-9-8z" fill="${primary}" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+        <path d="M31 45 42 39h12l11 6-4 12-8 5h-10l-8-5z" fill="#101722"/>
+        ${eyes}
+        <path d="M42 66h12l5 8H37z" fill="${secondary}" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>
+        <g fill="#fff">${crest}</g>
+        ${side}
+      </svg>`;
+    }
+
+    avatarColors.forEach((colors, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "avatar-option";
@@ -166,13 +258,18 @@
       button.title = `${t("avatarLabel")} ${index + 1}`;
       const art = document.createElement("span");
       art.className = "avatar-art";
-      art.textContent = emoji;
+      art.innerHTML = makeGamingAvatar(index, colors);
       button.append(art);
       button.addEventListener("click", () => {
         if (previewUrl) {
           URL.revokeObjectURL(previewUrl);
           previewUrl = null;
           uploadMeta.textContent = "";
+          const plus = document.createElement("span");
+          plus.className = "avatar-art";
+          plus.setAttribute("aria-hidden", "true");
+          plus.textContent = "+";
+          uploadButton.replaceChildren(plus);
         }
         selectAvatar(button, `preset-${index + 1}`);
       });
@@ -210,41 +307,90 @@
       selectAvatar(uploadButton, "uploaded-preview");
     });
 
-    document.getElementById("togglePassword").addEventListener("click", event => {
-      const password = document.getElementById("password");
-      const visible = password.type === "password";
-      password.type = visible ? "text" : "password";
-      event.currentTarget.setAttribute("aria-pressed", String(visible));
-      event.currentTarget.textContent = visible ? t("hidePassword") : t("showPassword");
+    document.querySelectorAll("[data-password-toggle]").forEach(button => {
+      button.addEventListener("click", () => {
+        const password = button.closest(".password-wrap").querySelector("input");
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        button.setAttribute("aria-pressed", String(visible));
+        button.textContent = visible ? t("hidePassword") : t("showPassword");
+      });
     });
     document.getElementById("loginForm").addEventListener("submit", event => {
       event.preventDefault();
-      formMessage.textContent = t("authUnavailable");
-      document.getElementById("password").value = "";
+      if (accountMode === "register") {
+        if (passwordInput.value.length < 8) {
+          formMessage.textContent = t("shortPassword");
+          passwordInput.focus();
+          return;
+        }
+        if (passwordInput.value !== confirmInput.value) {
+          formMessage.textContent = t("passwordMismatch");
+          confirmInput.focus();
+          return;
+        }
+        if (!selectedAvatar) {
+          formMessage.textContent = t("chooseAvatar");
+          document.getElementById("avatarField").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+      formMessage.textContent = t(accountMode === "register" ? "registerUnavailable" : "authUnavailable");
     });
 
-    document.querySelectorAll(".language-picker button").forEach(button => {
-      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    document.querySelectorAll(".language-choice").forEach(button => {
+      button.addEventListener("click", () => {
+        chosenLang = button.dataset.lang;
+        document.querySelectorAll(".language-choice").forEach(choice => choice.setAttribute("aria-pressed", String(choice === button)));
+        document.getElementById("continueButton").disabled = false;
+      });
     });
+    document.getElementById("continueButton").addEventListener("click", () => {
+      if (!chosenLang) return;
+      setLanguage(chosenLang);
+      languageStep.hidden = true;
+      authCard.hidden = false;
+      document.getElementById("email").focus();
+    });
+    document.getElementById("changeLanguage").addEventListener("click", () => {
+      authCard.hidden = true;
+      languageStep.hidden = false;
+    });
+    document.querySelectorAll("[data-mode]").forEach(button => {
+      button.addEventListener("click", () => setMode(button.dataset.mode));
+    });
+    function setMode(mode) {
+      accountMode = mode === "register" ? "register" : "login";
+      const registering = accountMode === "register";
+      document.getElementById("pageTitle").textContent = t(registering ? "registerTitle" : "loginTitle");
+      document.querySelector(".auth-card .subtitle").textContent = t(registering ? "registerDescription" : "loginDescription");
+      document.querySelector('[data-i18n="loginSubmit"]').textContent = t(registering ? "registerSubmit" : "loginSubmit");
+      document.getElementById("confirmField").hidden = !registering;
+      document.getElementById("avatarField").hidden = !registering;
+      confirmInput.required = registering;
+      passwordInput.autocomplete = registering ? "new-password" : "current-password";
+      document.querySelectorAll("[data-mode]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.mode === accountMode)));
+      formMessage.textContent = "";
+    }
     function setLanguage(lang) {
       activeLang = translations[lang] ? lang : "fa";
       document.documentElement.lang = activeLang;
       document.documentElement.dir = activeLang === "fa" ? "rtl" : "ltr";
       document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (key === "showPassword") {
-          element.textContent = document.getElementById("password").type === "password" ? t("showPassword") : t("hidePassword");
-        } else {
-          element.textContent = t(key);
-        }
+        element.textContent = t(element.dataset.i18n);
       });
-      document.querySelectorAll(".language-picker button").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.lang === activeLang)));
+      document.querySelectorAll("[data-password-toggle]").forEach(button => {
+        const input = button.closest(".password-wrap").querySelector("input");
+        button.textContent = input.type === "password" ? t("showPassword") : t("hidePassword");
+      });
       avatarGrid.querySelectorAll(".avatar-option").forEach((option, index) => {
         const label = index === 20 ? t("uploadLabel") : `${t("avatarLabel")} ${index + 1}`;
         option.setAttribute("aria-label", label);
         option.title = label;
       });
+      setMode(accountMode);
     }
+    setMode("login");
     window.addEventListener("beforeunload", () => {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
     });
