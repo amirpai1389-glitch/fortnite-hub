@@ -17,7 +17,8 @@ choose from 20 avatars: original Cyrus the Great, Argentina football, and
 German-flag designs, plus 17 original gaming avatars; they can also use an
 image file up to 100 MB. Clicking the profile name opens account editing. The
 profile is saved only in that browser; gallery images use IndexedDB and profile
-details use local storage.
+details use local storage. Selecting Cyrus can speak the Persian line through
+the browser's built-in speech synthesis when a Persian voice is available.
 
 This is a local profile, not secure email authentication: no email is sent and
 the profile is not shared across browsers or devices. Browser storage limits

@@ -12,6 +12,23 @@
     "germany",
     ...Array.from({ length: 17 }, (_, index) => `preset-${index + 1}`)
   ];
+  const cyrusLine = "منم کوروش، شاه جهان، شاه شاه‌ها.";
+
+  function speakCyrusLine() {
+    const speech = window.speechSynthesis;
+    if (!speech || typeof window.SpeechSynthesisUtterance !== "function") return false;
+    const persianVoice = speech.getVoices().find(voice => /^fa(?:-|$)/i.test(voice.lang));
+    if (!persianVoice) return false;
+
+    speech.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(cyrusLine);
+    utterance.lang = persianVoice.lang;
+    utterance.voice = persianVoice;
+    utterance.rate = 0.88;
+    utterance.pitch = 0.95;
+    speech.speak(utterance);
+    return true;
+  }
 
   function getSvg(avatarId) {
     if (avatarId === "cyrus") {
@@ -105,5 +122,5 @@
     </svg>`;
   }
 
-  window.FortniteAvatars = Object.freeze({ count: 17, choices: Object.freeze(choices), getSvg });
+  window.FortniteAvatars = Object.freeze({ count: 17, choices: Object.freeze(choices), getSvg, speakCyrusLine });
 })();

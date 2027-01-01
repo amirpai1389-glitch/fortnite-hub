@@ -148,7 +148,7 @@
         editSelectedAvatar = avatarId;
         resetEditGalleryButton();
         editMessage.textContent = avatarId === "cyrus"
-          ? "منم کوروش، شاه جهان، شاه شاه‌ها."
+          ? `منم کوروش، شاه جهان، شاه شاه‌ها.${window.FortniteAvatars.speakCyrusLine() ? "" : " صدای فارسی در این مرورگر در دسترس نیست."}`
           : `آواتار ${getAvatarName(avatarId)} انتخاب شد.`;
         updateEditAvatarSelection();
       });

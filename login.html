@@ -141,6 +141,7 @@
         cyrusAvatarLabel: "آواتار کوروش کبیر — ایران",
         cyrusAvatarName: "کوروش کبیر",
         cyrusSelectedMessage: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        voiceUnavailable: "صدای فارسی در این مرورگر در دسترس نیست.",
         messiAvatarLabel: "آواتار فوتبال آرژانتین — مسی",
         messiAvatarName: "لیونل مسی",
         germanAvatarLabel: "آواتار گیمینگ با پرچم آلمان",
@@ -172,6 +173,7 @@
         cyrusAvatarLabel: "Cyrus the Great — Iran",
         cyrusAvatarName: "Cyrus the Great",
         cyrusSelectedMessage: "I am Cyrus, king of the world, king of kings.",
+        voiceUnavailable: "A Persian voice is not available in this browser.",
         messiAvatarLabel: "Argentina football avatar — Messi",
         messiAvatarName: "Lionel Messi",
         germanAvatarLabel: "German-flag gaming avatar",
@@ -203,6 +205,7 @@
         cyrusAvatarLabel: "Kyros der Große — Iran",
         cyrusAvatarName: "Kyros der Große",
         cyrusSelectedMessage: "Ich bin Kyros, König der Welt, König der Könige.",
+        voiceUnavailable: "In diesem Browser ist keine persische Stimme verfügbar.",
         messiAvatarLabel: "Argentinischer Fußball-Avatar — Messi",
         messiAvatarName: "Lionel Messi",
         germanAvatarLabel: "Gaming-Avatar mit deutscher Flagge",
@@ -234,6 +237,7 @@
         cyrusAvatarLabel: "Ciro el Grande — Irán",
         cyrusAvatarName: "Ciro el Grande",
         cyrusSelectedMessage: "Soy Ciro, rey del mundo, rey de reyes.",
+        voiceUnavailable: "Este navegador no tiene una voz en persa disponible.",
         messiAvatarLabel: "Avatar de fútbol argentino — Messi",
         messiAvatarName: "Lionel Messi",
         germanAvatarLabel: "Avatar gamer con la bandera alemana",
@@ -304,7 +308,7 @@
       selectedAvatar = value;
       galleryButton.setAttribute("aria-pressed", String(button === galleryButton));
       formMessage.textContent = value === "cyrus"
-        ? t("cyrusSelectedMessage")
+        ? `${t("cyrusSelectedMessage")}${window.FortniteAvatars.speakCyrusLine() ? "" : ` ${t("voiceUnavailable")}`}`
         : value === "gallery"
           ? t("gallerySelected")
           : t("avatarSelected").replace("{avatar}", avatarName(value));
