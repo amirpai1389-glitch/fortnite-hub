@@ -10,7 +10,8 @@
     try {
       const profile = JSON.parse(localStorage.getItem("fortniteHubProfile"));
       const hasProfile = profile && profile.email && profile.name &&
-        (/^preset-\d{1,2}$/.test(profile.avatar) || profile.avatar === "cyrus" || profile.avatar === "gallery");
+        (/^preset-\d{1,2}$/.test(profile.avatar) ||
+          ["cyrus", "messi", "germany", "gallery"].includes(profile.avatar));
       if (!hasProfile) window.location.replace("login.html");
     } catch {
       window.location.replace("login.html");
@@ -36,7 +37,7 @@
     </ul>
     <div class="account-area" id="accountArea" hidden>
       <span class="profile-avatar" id="profileAvatar" aria-label="آواتار پروفایل"></span>
-      <span class="profile-name" id="profileName"></span>
+      <button class="profile-name" id="profileName" type="button" aria-label="ویرایش مشخصات پروفایل" title="ویرایش مشخصات پروفایل"></button>
       <button class="sign-out" id="signOutButton" type="button">خروج</button>
     </div>
   </nav>

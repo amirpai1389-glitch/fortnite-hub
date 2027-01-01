@@ -13,10 +13,11 @@ need an internet connection.
 
 The login flow welcomes players, then offers Persian, English, German, and
 Argentine Spanish before asking for a display name and email. Players can
-choose one of 20 original gaming avatars, a separate original Cyrus the Great
-avatar, or an image file up to 100 MB. The profile is saved only in that
-browser; gallery images use IndexedDB and profile details use local storage.
-The profile appears in the navigation across the site's pages.
+choose from 20 avatars: original Cyrus the Great, Argentina football, and
+German-flag designs, plus 17 original gaming avatars; they can also use an
+image file up to 100 MB. Clicking the profile name opens account editing. The
+profile is saved only in that browser; gallery images use IndexedDB and profile
+details use local storage.
 
 This is a local profile, not secure email authentication: no email is sent and
 the profile is not shared across browsers or devices. Browser storage limits
