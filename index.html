@@ -10,7 +10,7 @@
     try {
       const profile = JSON.parse(localStorage.getItem("fortniteHubProfile"));
       const hasProfile = profile && profile.email && profile.name &&
-        (/^preset-\d{1,2}$/.test(profile.avatar) || profile.avatar === "gallery");
+        (/^preset-\d{1,2}$/.test(profile.avatar) || profile.avatar === "cyrus" || profile.avatar === "gallery");
       if (!hasProfile) window.location.replace("login.html");
     } catch {
       window.location.replace("login.html");

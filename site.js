@@ -13,7 +13,7 @@
     const validProfile = Boolean(
       profile?.email &&
       profile?.name &&
-      (/^preset-\d{1,2}$/.test(profile?.avatar) || profile.avatar === "gallery")
+      (/^preset-\d{1,2}$/.test(profile?.avatar) || profile.avatar === "cyrus" || profile.avatar === "gallery")
     );
     accountArea.hidden = !validProfile;
     document.getElementById("loginLink").hidden = validProfile;

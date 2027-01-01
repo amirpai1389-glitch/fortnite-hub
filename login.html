@@ -94,6 +94,7 @@
         <button class="language-choice" type="button" data-lang="fa" aria-pressed="false"><span class="flag" aria-hidden="true">🇮🇷</span>فارسی</button>
         <button class="language-choice" type="button" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇬🇧</span>English</button>
         <button class="language-choice" type="button" data-lang="de" aria-pressed="false"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</button>
+        <button class="language-choice" type="button" data-lang="es-AR" aria-pressed="false"><span class="flag" aria-hidden="true">🇦🇷</span>Español (Argentina)</button>
       </div>
       <button id="continueButton" class="continue" type="button" disabled data-i18n="continue">ادامه</button>
       <button id="backToWelcome" class="change-language" type="button" data-i18n="backToWelcome">← بازگشت</button>
@@ -137,6 +138,7 @@
         welcomeDescription: "اینجا می‌تونی آیتم‌شاپ، خبرها و حال‌وهوای فصل‌های فورتنایت رو دنبال کنی. برای شروع، اول زبانت رو انتخاب می‌کنیم.",
         welcomeContinue: "شروع کنیم",
         backToWelcome: "← بازگشت",
+        cyrusAvatarLabel: "کوروش بزرگ — ایران",
         eyebrow: "حساب بازیکن", languageTitle: "اول زبانت را انتخاب کن",
         languageSubtitle: "برای ادامه، زبان موردنظرت را انتخاب کن.", continue: "ادامه",
         loginTitle: "ورود به Fortnite Hub",
@@ -160,6 +162,7 @@
         welcomeDescription: "Follow the Item Shop, game news, and Fortnite seasons here. First, choose your language to get started.",
         welcomeContinue: "Get started",
         backToWelcome: "← Back",
+        cyrusAvatarLabel: "Cyrus the Great — Iran",
         eyebrow: "Player account", languageTitle: "Choose your language first",
         languageSubtitle: "Select a language to continue.", continue: "Continue",
         loginTitle: "Sign in to Fortnite Hub",
@@ -183,6 +186,7 @@
         welcomeDescription: "Entdecke den Item-Shop, Spielneuigkeiten und die Fortnite-Saisons. Wähle zuerst deine Sprache, um loszulegen.",
         welcomeContinue: "Los geht's",
         backToWelcome: "← Zurück",
+        cyrusAvatarLabel: "Kyros der Große — Iran",
         eyebrow: "Spielerkonto", languageTitle: "Wähle zuerst deine Sprache",
         languageSubtitle: "Wähle eine Sprache, um fortzufahren.", continue: "Weiter",
         loginTitle: "Bei Fortnite Hub anmelden",
@@ -200,6 +204,38 @@
         chooseAvatar: "Wähle einen der 20 Avatare.",
         profileSaved: "Willkommen! Dein Profil wurde in diesem Browser gespeichert.",
         saveFailed: "Dein Profil konnte nicht gespeichert werden. Prüfe den Browserspeicher."
+      },
+      "es-AR": {
+        welcomeTitle: "¡Bienvenido a Fortnite Hub!",
+        welcomeDescription: "Seguí la tienda de objetos, las noticias y las temporadas de Fortnite. Primero elegí tu idioma para empezar.",
+        welcomeContinue: "Empezar",
+        backToWelcome: "← Volver",
+        cyrusAvatarLabel: "Ciro el Grande — Irán",
+        eyebrow: "Cuenta de jugador",
+        languageTitle: "Elegí tu idioma primero",
+        languageSubtitle: "Seleccioná un idioma para continuar.",
+        continue: "Continuar",
+        loginTitle: "Ingresá a Fortnite Hub",
+        loginDescription: "Ingresá tu correo, elegí un nombre y un avatar, y listo.",
+        changeLanguage: "← Cambiar idioma",
+        emailLabel: "Correo electrónico",
+        displayNameLabel: "Nombre visible",
+        nameRequired: "Escribí un nombre para tu perfil.",
+        avatarLegend: "Elegí tu avatar gamer",
+        avatarSelected: "Avatar seleccionado.",
+        galleryButton: "O elegí una foto de tu galería",
+        galleryInfo: "Hasta 100 MB; se guarda solo en este dispositivo.",
+        gallerySelected: "Foto de galería seleccionada.",
+        galleryInvalid: "Elegí un archivo de imagen válido.",
+        galleryTooLarge: "La imagen debe pesar 100 MB o menos.",
+        gallerySaveFailed: "No se pudo guardar la imagen; puede faltar espacio en el dispositivo.",
+        loginSubmit: "Entrar al sitio",
+        notice: "Este perfil se guarda solo en este navegador; no se envía un correo ni hay inicio de sesión seguro en esta versión.",
+        back: "← Volver al sitio",
+        avatarLabel: "Avatar gamer",
+        chooseAvatar: "Elegí uno de los avatares.",
+        profileSaved: "¡Bienvenido! Tu perfil se guardó en este navegador.",
+        saveFailed: "No se pudo guardar el perfil. Revisá el almacenamiento del navegador."
       }
     };
     const avatarGrid = document.getElementById("avatarGrid");
@@ -225,16 +261,21 @@
       galleryButton.setAttribute("aria-pressed", String(button === galleryButton));
       formMessage.textContent = t("avatarSelected");
     }
-    Array.from({ length: window.FortniteAvatars.count }, (_, index) => index).forEach(index => {
+    const avatarChoices = [
+      ...Array.from({ length: window.FortniteAvatars.count }, (_, index) => `preset-${index + 1}`),
+      "cyrus"
+    ];
+    avatarChoices.forEach((avatarId, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "avatar-option";
       button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", `${t("avatarLabel")} ${index + 1}`);
-      button.title = `${t("avatarLabel")} ${index + 1}`;
+      const label = avatarId === "cyrus" ? t("cyrusAvatarLabel") : `${t("avatarLabel")} ${index + 1}`;
+      button.setAttribute("aria-label", label);
+      button.title = label;
       const art = document.createElement("span");
       art.className = "avatar-art";
-      art.innerHTML = window.FortniteAvatars.getSvg(`preset-${index + 1}`);
+      art.innerHTML = window.FortniteAvatars.getSvg(avatarId);
       button.append(art);
       button.addEventListener("click", () => {
         if (previewUrl) {
@@ -247,7 +288,7 @@
         galleryButton.setAttribute("aria-pressed", "false");
         galleryButton.removeAttribute("aria-label");
         galleryButton.removeAttribute("title");
-        selectAvatar(button, `preset-${index + 1}`);
+        selectAvatar(button, avatarId);
       });
       avatarGrid.append(button);
     });
@@ -367,7 +408,8 @@
         element.textContent = t(element.dataset.i18n);
       });
       avatarGrid.querySelectorAll(".avatar-option").forEach((option, index) => {
-        const label = `${t("avatarLabel")} ${index + 1}`;
+        const avatarId = avatarChoices[index];
+        const label = avatarId === "cyrus" ? t("cyrusAvatarLabel") : `${t("avatarLabel")} ${index + 1}`;
         option.setAttribute("aria-label", label);
         option.title = label;
       });

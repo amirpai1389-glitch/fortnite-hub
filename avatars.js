@@ -8,6 +8,20 @@
   ];
 
   function getSvg(avatarId) {
+    if (avatarId === "cyrus") {
+      return `<svg viewBox="0 0 96 96" role="img" aria-label="Cyrus the Great">
+        <defs><linearGradient id="cyrus-background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d8c0"/><stop offset="1" stop-color="#164b82"/></linearGradient></defs>
+        <circle cx="48" cy="48" r="46" fill="url(#cyrus-background)"/>
+        <path d="M21 87c2-15 12-22 27-22s25 7 27 22" fill="#17283c" stroke="#f1ca72" stroke-width="2"/>
+        <path d="M34 57c-5-7-7-15-6-25l5-13 9 6 6-14 7 14 9-6 5 13c1 10-1 18-6 25l-5 8H39z" fill="#17283c" stroke="#f4d184" stroke-width="2"/>
+        <path d="m27 30 7-14 10 8 4-15 6 15 10-8 7 14-9-4-7 6H42l-7-6z" fill="#f1ca72" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="48" cy="29" r="3" fill="#fff0bd"/>
+        <path d="M36 37h9v3h-9zm15 0h9v3h-9z" fill="#6ff2e3"/>
+        <path d="m38 51 10 4 10-4-3 13-7 6-7-6z" fill="#d2a35a" stroke="#f1ca72" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M39 59h18M42 65h12" fill="none" stroke="#754c37" stroke-width="2"/>
+        <path d="M29 73 20 82m47-9 9 9" fill="none" stroke="#f1ca72" stroke-width="2"/>
+      </svg>`;
+    }
     const match = /^preset-(\d{1,2})$/.exec(avatarId || "");
     const index = match ? Math.min(Math.max(Number(match[1]) - 1, 0), colors.length - 1) : 0;
     const [primary, secondary] = colors[index];
