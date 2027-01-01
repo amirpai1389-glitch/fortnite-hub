@@ -16,8 +16,17 @@
   function getSvg(avatarId) {
     if (avatarId === "cyrus") {
       return `<svg viewBox="0 0 96 96" role="img" aria-label="Cyrus the Great">
-        <defs><linearGradient id="cyrus-background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d8c0"/><stop offset="1" stop-color="#164b82"/></linearGradient></defs>
+        <defs>
+          <linearGradient id="cyrus-background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54d6c3"/><stop offset="1" stop-color="#164b82"/></linearGradient>
+          <linearGradient id="cyrus-stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d89a"/><stop offset="1" stop-color="#bb8750"/></linearGradient>
+        </defs>
         <circle cx="48" cy="48" r="46" fill="url(#cyrus-background)"/>
+        <path d="M14 91V50c0-22 15-37 34-37s34 15 34 37v41z" fill="#163751" stroke="#efd28c" stroke-width="2"/>
+        <path d="M22 90V52c0-17 11-29 26-29s26 12 26 29v38" fill="none" stroke="url(#cyrus-stone)" stroke-width="4"/>
+        <path d="M19 54h8v29h-8zm50 0h8v29h-8zM15 82h16v5H15zm50 0h16v5H65z" fill="url(#cyrus-stone)"/>
+        <path d="M31 29h10m14 0h10M31 35h8m18 0h8" stroke="#fff0bd" stroke-width="1.4" opacity=".8"/>
+        <circle cx="48" cy="27" r="6" fill="#f1ca72" stroke="#fff0bd" stroke-width="1.5"/>
+        <path d="m42 27-14-4-9 5 17 2m18-3 14-4 9 5-17 2m-30-2-8 5m57-5 8 5" fill="none" stroke="#f1ca72" stroke-width="2" stroke-linecap="round"/>
         <path d="M21 87c2-15 12-22 27-22s25 7 27 22" fill="#17283c" stroke="#f1ca72" stroke-width="2"/>
         <path d="M34 57c-5-7-7-15-6-25l5-13 9 6 6-14 7 14 9-6 5 13c1 10-1 18-6 25l-5 8H39z" fill="#17283c" stroke="#f4d184" stroke-width="2"/>
         <path d="m27 30 7-14 10 8 4-15 6 15 10-8 7 14-9-4-7 6H42l-7-6z" fill="#f1ca72" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/>
@@ -33,16 +42,22 @@
         <defs><clipPath id="messi-circle"><circle cx="48" cy="48" r="46"/></clipPath></defs>
         <circle cx="48" cy="48" r="46" fill="#76cef2"/>
         <g clip-path="url(#messi-circle)">
-          <path d="M0 26h96v16H0zm0 28h96v16H0z" fill="#f7fbff"/>
-          <path d="M15 96c2-20 13-29 33-29s31 9 33 29" fill="#f7fbff" stroke="#1b4e91" stroke-width="3"/>
-          <path d="M33 67h30l9 29H24z" fill="#76cef2" stroke="#1b4e91" stroke-width="2"/>
-          <path d="M44 74h8v13h-8z" fill="#fff"/>
-          <circle cx="48" cy="27" r="15" fill="#f2c99f" stroke="#173050" stroke-width="2"/>
-          <path d="M32 27c0-13 8-20 17-20 10 0 17 7 17 20l-5-8-7-5-8 7-9-3z" fill="#573c32"/>
-          <path d="M39 28h6v2h-6zm12 0h6v2h-6z" fill="#17283c"/>
-          <path d="M42 38q6 4 12 0" fill="none" stroke="#8e4d3e" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="76" cy="75" r="10" fill="#fff" stroke="#1b4e91" stroke-width="2"/>
-          <path d="m76 68 3 4-2 5h-5l-2-5 3-4zm0 9 4 3m-6-3-4 3m6-11v-4" fill="none" stroke="#1b4e91" stroke-width="1.5"/>
+          <path d="M0 26h96v15H0zm0 29h96v15H0z" fill="#f7fbff"/>
+          <path d="M9 96c2-22 15-31 39-31s37 9 39 31" fill="#f7fbff" stroke="#1b4e91" stroke-width="2.5"/>
+          <path d="M31 68h34l10 28H21z" fill="#76cef2" stroke="#1b4e91" stroke-width="2"/>
+          <path d="m42 68 6 9 6-9m-6 9v19" fill="none" stroke="#f7fbff" stroke-width="3"/>
+          <path d="M40 60h16v12l-8 7-8-7z" fill="#d7a47c"/>
+          <path d="M31 30c-1-15 6-23 17-23s18 8 17 23l-5 20c-2 9-7 14-12 14s-10-5-12-14z" fill="#f1c39b" stroke="#513c33" stroke-width="2"/>
+          <path d="M30 30c0-16 7-25 18-25 12 0 19 9 18 25l-5-8-8-4-8 5-9-2z" fill="#554139"/>
+          <path d="M33 21c-3 4-4 9-3 14l4-1zm30 0c3 4 4 9 3 14l-4-1z" fill="#554139"/>
+          <path d="M36 32q5-4 10 0m4 0q5-4 10 0" fill="none" stroke="#604539" stroke-width="2" stroke-linecap="round"/>
+          <path d="M38 35h6m8 0h6" stroke="#21344c" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="41" cy="35" r="1" fill="#17283c"/><circle cx="55" cy="35" r="1" fill="#17283c"/>
+          <path d="m47 36-2 8 4 1" fill="none" stroke="#b77c62" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M39 47q9 5 18 0l-2 9q-7 7-14 0z" fill="#8a5947"/>
+          <path d="M41 48q7 3 14 0m-12 5h10" fill="none" stroke="#51382f" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="76" cy="76" r="10" fill="#fff" stroke="#1b4e91" stroke-width="2"/>
+          <path d="m76 69 3 4-2 5h-5l-2-5 3-4zm0 9 4 3m-6-3-4 3m6-12v-4" fill="none" stroke="#1b4e91" stroke-width="1.5"/>
         </g>
       </svg>`;
     }

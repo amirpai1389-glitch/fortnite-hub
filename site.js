@@ -147,7 +147,9 @@
       button.addEventListener("click", () => {
         editSelectedAvatar = avatarId;
         resetEditGalleryButton();
-        editMessage.textContent = "";
+        editMessage.textContent = avatarId === "cyrus"
+          ? "منم کوروش، شاه جهان، شاه شاه‌ها."
+          : `آواتار ${getAvatarName(avatarId)} انتخاب شد.`;
         updateEditAvatarSelection();
       });
       editAvatarGrid.append(button);
