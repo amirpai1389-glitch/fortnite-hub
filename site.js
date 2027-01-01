@@ -70,7 +70,20 @@
       </label>
       <fieldset class="profile-edit-avatar-field">
         <legend>انتخاب آواتار</legend>
-        <div class="profile-edit-avatar-grid" id="profileEditAvatarGrid" role="group" aria-label="انتخاب آواتار"></div>
+        <div class="profile-edit-avatar-grid" id="profileEditAvatarGrid" role="group" aria-label="انتخاب آواتار">
+          <div class="profile-edit-rank">
+            <span class="profile-edit-rank-label">آواتار اصلی</span>
+            <div class="profile-edit-primary" id="profileEditPrimary"></div>
+          </div>
+          <div class="profile-edit-rank">
+            <span class="profile-edit-rank-label">آواتارهای ویژه</span>
+            <div class="profile-edit-featured" id="profileEditFeatured"></div>
+          </div>
+          <div class="profile-edit-rank">
+            <span class="profile-edit-rank-label">آواتارهای فرعی</span>
+            <div class="profile-edit-secondary" id="profileEditSecondary"></div>
+          </div>
+        </div>
         <div class="profile-dialog-gallery-row">
           <button class="profile-dialog-gallery" id="profileDialogGallery" type="button" aria-pressed="false">انتخاب عکس از گالری</button>
           <span class="profile-dialog-hint">حداکثر ۱۰۰ مگابایت؛ روی همین دستگاه ذخیره می‌شود.</span>
@@ -89,6 +102,9 @@
   const editNameInput = document.getElementById("editProfileName");
   const editEmailInput = document.getElementById("editProfileEmail");
   const editAvatarGrid = document.getElementById("profileEditAvatarGrid");
+  const editPrimaryGrid = document.getElementById("profileEditPrimary");
+  const editFeaturedGrid = document.getElementById("profileEditFeatured");
+  const editSecondaryGrid = document.getElementById("profileEditSecondary");
   const editGalleryButton = document.getElementById("profileDialogGallery");
   const editFileInput = document.getElementById("profileDialogFile");
   const editMessage = document.getElementById("profileDialogMessage");
@@ -127,7 +143,9 @@
   }
 
   function renderEditAvatarChoices(currentAvatar) {
-    editAvatarGrid.replaceChildren();
+    editPrimaryGrid.replaceChildren();
+    editFeaturedGrid.replaceChildren();
+    editSecondaryGrid.replaceChildren();
     const choices = [...avatarChoices];
     if (/^preset-(1[89]|20)$/.test(currentAvatar || "")) choices.push(currentAvatar);
     choices.forEach(avatarId => {
@@ -152,7 +170,12 @@
           : `آواتار ${getAvatarName(avatarId)} انتخاب شد.`;
         updateEditAvatarSelection();
       });
-      editAvatarGrid.append(button);
+      const target = avatarId === "cyrus"
+        ? editPrimaryGrid
+        : ["messi", "germany"].includes(avatarId)
+          ? editFeaturedGrid
+          : editSecondaryGrid;
+      target.append(button);
     });
     updateEditAvatarSelection();
   }

@@ -18,7 +18,9 @@ German-flag designs, plus 17 original gaming avatars; they can also use an
 image file up to 100 MB. Clicking the profile name opens account editing. The
 profile is saved only in that browser; gallery images use IndexedDB and profile
 details use local storage. Selecting Cyrus can speak the Persian line through
-the browser's built-in speech synthesis when a Persian voice is available.
+the browser's built-in speech synthesis when a Persian voice is available. The
+avatar picker places Cyrus centered first, Messi and the German design together
+below, and the 17 secondary avatars in a third tier.
 
 This is a local profile, not secure email authentication: no email is sent and
 the profile is not shared across browsers or devices. Browser storage limits

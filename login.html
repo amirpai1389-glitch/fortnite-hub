@@ -45,7 +45,13 @@
     input::placeholder { color: #637083; }
     fieldset { min-width: 0; margin: 26px 0 18px; padding: 0; border: 0; }
     legend { margin-bottom: 12px; }
-    .avatar-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 10px; }
+    .avatar-grid { display: grid; gap: 18px; }
+    .avatar-rank { display: grid; gap: 8px; }
+    .avatar-rank-label { color: #9da9b8; font-size: .78rem; font-weight: 700; }
+    .avatar-primary { display: flex; justify-content: center; }
+    .avatar-primary .avatar-option { width: clamp(92px,14vw,124px); }
+    .avatar-featured-row { display: grid; grid-template-columns: repeat(2,minmax(0,110px)); justify-content: center; gap: 12px; }
+    .avatar-secondary-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 10px; }
     .avatar-option { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 2px solid transparent; border-radius: 16px; background: linear-gradient(145deg,#1a2535,#101722); cursor: pointer; transition: transform .18s,border-color .18s; }
     .avatar-option:hover { transform: translateY(-2px); }
     .avatar-option[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
@@ -70,7 +76,7 @@
       .topbar { padding: 17px 16px; }
       main { margin-top: 12px; padding: 0 14px; }
       .card { border-radius: 19px; }
-      .avatar-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
+      .avatar-secondary-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -115,7 +121,20 @@
         </div>
         <fieldset id="avatarField" class="avatar-section">
           <legend data-i18n="avatarLegend">آواتار پروفایل — ۲۰ انتخاب</legend>
-          <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection"></div>
+          <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection">
+            <div class="avatar-rank">
+              <span class="avatar-rank-label" data-i18n="primaryAvatarGroup">آواتار اصلی</span>
+              <div class="avatar-primary" id="primaryAvatar"></div>
+            </div>
+            <div class="avatar-rank">
+              <span class="avatar-rank-label" data-i18n="featuredAvatarGroup">آواتارهای ویژه</span>
+              <div class="avatar-featured-row" id="featuredAvatars"></div>
+            </div>
+            <div class="avatar-rank">
+              <span class="avatar-rank-label" data-i18n="secondaryAvatarGroup">آواتارهای فرعی</span>
+              <div class="avatar-secondary-grid" id="secondaryAvatars"></div>
+            </div>
+          </div>
           <div class="gallery-picker">
             <button class="gallery-button" id="galleryButton" type="button" data-i18n="galleryButton">یا انتخاب عکس از گالری</button>
             <span class="gallery-info" data-i18n="galleryInfo">حداکثر ۱۰۰ مگابایت؛ روی همین دستگاه نگه‌داری می‌شود.</span>
@@ -138,6 +157,9 @@
         welcomeDescription: "اینجا می‌تونی آیتم‌شاپ، خبرها و حال‌وهوای فصل‌های فورتنایت رو دنبال کنی. برای شروع، اول زبانت رو انتخاب می‌کنیم.",
         welcomeContinue: "شروع کنیم",
         backToWelcome: "← بازگشت",
+        primaryAvatarGroup: "آواتار اصلی",
+        featuredAvatarGroup: "آواتارهای ویژه",
+        secondaryAvatarGroup: "آواتارهای فرعی",
         cyrusAvatarLabel: "آواتار کوروش کبیر — ایران",
         cyrusAvatarName: "کوروش کبیر",
         cyrusSelectedMessage: "منم کوروش، شاه جهان، شاه شاه‌ها.",
@@ -145,7 +167,7 @@
         messiAvatarLabel: "آواتار فوتبال آرژانتین — مسی",
         messiAvatarName: "لیونل مسی",
         germanAvatarLabel: "آواتار گیمینگ با پرچم آلمان",
-        germanAvatarName: "آواتار آلمان",
+        germanAvatarName: "آلمان",
         eyebrow: "حساب بازیکن", languageTitle: "اول زبانت را انتخاب کن",
         languageSubtitle: "برای ادامه، زبان موردنظرت را انتخاب کن.", continue: "ادامه",
         loginTitle: "ورود به Fortnite Hub",
@@ -170,6 +192,9 @@
         welcomeDescription: "Follow the Item Shop, game news, and Fortnite seasons here. First, choose your language to get started.",
         welcomeContinue: "Get started",
         backToWelcome: "← Back",
+        primaryAvatarGroup: "Main avatar",
+        featuredAvatarGroup: "Featured avatars",
+        secondaryAvatarGroup: "Secondary avatars",
         cyrusAvatarLabel: "Cyrus the Great — Iran",
         cyrusAvatarName: "Cyrus the Great",
         cyrusSelectedMessage: "I am Cyrus, king of the world, king of kings.",
@@ -202,6 +227,9 @@
         welcomeDescription: "Entdecke den Item-Shop, Spielneuigkeiten und die Fortnite-Saisons. Wähle zuerst deine Sprache, um loszulegen.",
         welcomeContinue: "Los geht's",
         backToWelcome: "← Zurück",
+        primaryAvatarGroup: "Haupt-Avatar",
+        featuredAvatarGroup: "Hervorgehobene Avatare",
+        secondaryAvatarGroup: "Weitere Avatare",
         cyrusAvatarLabel: "Kyros der Große — Iran",
         cyrusAvatarName: "Kyros der Große",
         cyrusSelectedMessage: "Ich bin Kyros, König der Welt, König der Könige.",
@@ -234,6 +262,9 @@
         welcomeDescription: "Seguí la tienda de objetos, las noticias y las temporadas de Fortnite. Primero elegí tu idioma para empezar.",
         welcomeContinue: "Empezar",
         backToWelcome: "← Volver",
+        primaryAvatarGroup: "Avatar principal",
+        featuredAvatarGroup: "Avatares destacados",
+        secondaryAvatarGroup: "Avatares secundarios",
         cyrusAvatarLabel: "Ciro el Grande — Irán",
         cyrusAvatarName: "Ciro el Grande",
         cyrusSelectedMessage: "Soy Ciro, rey del mundo, rey de reyes.",
@@ -271,6 +302,9 @@
       }
     };
     const avatarGrid = document.getElementById("avatarGrid");
+    const primaryAvatar = document.getElementById("primaryAvatar");
+    const featuredAvatars = document.getElementById("featuredAvatars");
+    const secondaryAvatars = document.getElementById("secondaryAvatars");
     const formMessage = document.getElementById("formMessage");
     const welcomeStep = document.getElementById("welcomeStep");
     const languageStep = document.getElementById("languageStep");
@@ -314,7 +348,7 @@
           : t("avatarSelected").replace("{avatar}", avatarName(value));
     }
     const avatarChoices = window.FortniteAvatars.choices;
-    avatarChoices.forEach(avatarId => {
+    avatarChoices.forEach((avatarId, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "avatar-option";
@@ -339,7 +373,12 @@
         galleryButton.removeAttribute("title");
         selectAvatar(button, avatarId);
       });
-      avatarGrid.append(button);
+      const target = index === 0
+        ? primaryAvatar
+        : index < 3
+          ? featuredAvatars
+          : secondaryAvatars;
+      target.append(button);
     });
 
     galleryButton.addEventListener("click", () => uploadInput.click());
