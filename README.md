@@ -31,5 +31,7 @@ This is a local profile, not secure email authentication: no email is sent and
 the profile is not shared across browsers or devices. Browser storage limits
 may prevent saving very large images.
 
-The public site is hosted with GitHub Pages at
+To publish the public site, enable GitHub Pages under repository Settings >
+Pages, choose “Deploy from a branch,” and select `main` with `/(root)`. The
+site URL after Pages is enabled is
 https://amirpai1389-glitch.github.io/fortnite-hub/.
