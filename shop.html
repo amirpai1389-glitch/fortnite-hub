@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <title>آیتم‌شاپ امروز | Fortnite Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="ناوبری اصلی">
+    <a class="site-logo" href="index.html">FORTNITE HUB</a>
+    <ul class="site-links">
+      <li><a href="index.html">خانه</a></li><li><a href="shop.html">آیتم‌شاپ</a></li>
+      <li><a href="seasons.html">فصل‌ها</a></li><li><a href="news.html">اخبار روز</a></li>
+      <li><a href="guides.html">راهنما</a></li><li><a href="events.html">رویدادها</a></li>
+      <li><a href="community.html">جامعه</a></li><li id="loginLink"><a href="login.html">ورود / پروفایل</a></li>
+    </ul>
+    <div class="account-area" id="accountArea" hidden><span class="profile-avatar" id="profileAvatar"></span><span class="profile-name" id="profileName"></span><button class="sign-out" id="signOutButton" type="button">خروج</button></div>
+  </nav>
+  <main class="page-wrap">
+    <header class="page-hero">
+      <p class="eyebrow">به‌روزرسانی روزانه</p>
+      <h1>آیتم‌شاپ فورتنایت</h1>
+      <p>ببین امروز چه اسکین‌ها و آیتم‌هایی توی شاپ هستن. داده‌ها از API عمومی Fortnite دریافت می‌شن.</p>
+    </header>
+    <section class="page-section">
+      <div class="section-title"><h2>آیتم‌های امروز</h2><p id="shopDate">در حال دریافت اطلاعات...</p></div>
+      <div class="shop-grid" id="shopContainer" aria-live="polite"><div class="shop-status">داریم آیتم‌شاپ رو می‌گیریم…</div></div>
+    </section>
+  </main>
+  <footer class="site-footer">اطلاعات از <a href="https://fortnite-api.com" target="_blank" rel="noopener noreferrer">fortnite-api.com</a></footer>
+  <script src="avatars.js"></script><script src="profile-store.js"></script><script src="site.js"></script><script src="shop.js"></script>
+</body>
+</html>

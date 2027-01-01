@@ -45,6 +45,13 @@
     .avatar-option[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
     .avatar-art { display: block; width: 86%; height: 86%; filter: drop-shadow(0 3px 4px #0006); }
     .avatar-art svg { display: block; width: 100%; height: 100%; }
+    .avatar-option img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .gallery-picker { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .gallery-button { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid #00d4ff55; border-radius: 10px; background: #00d4ff10; color: #b7eaff; font: inherit; cursor: pointer; }
+    .gallery-button:hover { background: #00d4ff20; }
+    .gallery-button[aria-pressed="true"] { border-color: #00d4ff; box-shadow: 0 0 0 3px #00d4ff20; }
+    .gallery-button img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+    .gallery-info { color: #8996a6; font-size: .8rem; }
     .submit { width: 100%; margin-top: 20px; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: white; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 9px 28px #00bde033; }
     .submit:hover { filter: brightness(1.1); }
     .change-language { padding: 0; border: 0; background: transparent; color: #8d9bac; font: inherit; font-size: .84rem; cursor: pointer; }
@@ -95,6 +102,11 @@
         <fieldset id="avatarField" class="avatar-section">
           <legend data-i18n="avatarLegend">آواتار پروفایل — ۲۰ انتخاب</legend>
           <div class="avatar-grid" id="avatarGrid" role="group" aria-label="Avatar selection"></div>
+          <div class="gallery-picker">
+            <button class="gallery-button" id="galleryButton" type="button" data-i18n="galleryButton">یا انتخاب عکس از گالری</button>
+            <span class="gallery-info" data-i18n="galleryInfo">حداکثر ۱۰۰ مگابایت؛ روی همین دستگاه نگه‌داری می‌شود.</span>
+          </div>
+          <input id="avatarUpload" type="file" accept="image/*" hidden>
         </fieldset>
         <button class="submit" type="submit" data-i18n="loginSubmit">ورود به سایت</button>
         <p class="message" id="formMessage" role="status" aria-live="polite"></p>
@@ -104,6 +116,7 @@
     </section>
   </main>
   <script src="avatars.js"></script>
+  <script src="profile-store.js"></script>
   <script>
     const translations = {
       fa: {
@@ -114,6 +127,10 @@
         changeLanguage: "← تغییر زبان", emailLabel: "آدرس ایمیل",
         displayNameLabel: "اسم نمایشی", nameRequired: "یه اسم برای پروفایلت بنویس.",
         avatarLegend: "آواتار گیمینگت رو انتخاب کن", avatarSelected: "آواتارت انتخاب شد.",
+        galleryButton: "یا انتخاب عکس از گالری", galleryInfo: "حداکثر ۱۰۰ مگابایت؛ روی همین دستگاه نگه‌داری می‌شود.",
+        gallerySelected: "عکس گالری انتخاب شد.", galleryInvalid: "یک فایل تصویری معتبر انتخاب کن.",
+        galleryTooLarge: "حجم عکس باید حداکثر ۱۰۰ مگابایت باشد.",
+        gallerySaveFailed: "ذخیرهٔ عکس ممکن نشد؛ شاید فضای دستگاه کافی نیست.",
         loginSubmit: "ورود به سایت",
         notice: "این پروفایل فقط روی همین مرورگر ذخیره می‌شود؛ ایمیل تأیید یا ورود امن در این نسخه فعال نیست.",
         back: "← بازگشت به سایت", avatarLabel: "آواتار گیمینگ شماره",
@@ -129,6 +146,10 @@
         changeLanguage: "← Change language", emailLabel: "Email address",
         displayNameLabel: "Display name", nameRequired: "Enter a name for your profile.",
         avatarLegend: "Choose your gaming avatar", avatarSelected: "Avatar selected.",
+        galleryButton: "Or choose a gallery photo", galleryInfo: "Up to 100 MB; stored on this device only.",
+        gallerySelected: "Gallery photo selected.", galleryInvalid: "Choose a valid image file.",
+        galleryTooLarge: "The image must be 100 MB or smaller.",
+        gallerySaveFailed: "Could not save the image. Your device may be out of storage.",
         loginSubmit: "Enter the site",
         notice: "This profile is saved only in this browser. Email verification and secure sign-in are not enabled in this version.",
         back: "← Back to the site", avatarLabel: "Gaming avatar",
@@ -144,6 +165,10 @@
         changeLanguage: "← Sprache ändern", emailLabel: "E-Mail-Adresse",
         displayNameLabel: "Anzeigename", nameRequired: "Gib einen Namen für dein Profil ein.",
         avatarLegend: "Wähle deinen Gaming-Avatar", avatarSelected: "Avatar ausgewählt.",
+        galleryButton: "Oder Foto aus der Galerie wählen", galleryInfo: "Bis zu 100 MB; wird nur auf diesem Gerät gespeichert.",
+        gallerySelected: "Galeriebild ausgewählt.", galleryInvalid: "Wähle eine gültige Bilddatei.",
+        galleryTooLarge: "Das Bild darf höchstens 100 MB groß sein.",
+        gallerySaveFailed: "Das Bild konnte nicht gespeichert werden. Möglicherweise ist der Gerätespeicher voll.",
         loginSubmit: "Zur Website",
         notice: "Dieses Profil wird nur in diesem Browser gespeichert. E-Mail-Bestätigung und sichere Anmeldung sind in dieser Version nicht aktiviert.",
         back: "← Zurück zur Website", avatarLabel: "Gaming-Avatar",
@@ -158,14 +183,20 @@
     const authCard = document.getElementById("authCard");
     const emailInput = document.getElementById("email");
     const nameInput = document.getElementById("displayName");
+    const uploadInput = document.getElementById("avatarUpload");
+    const galleryButton = document.getElementById("galleryButton");
+    const maxImageBytes = 100 * 1024 * 1024;
     let activeLang = "fa";
     let chosenLang = null;
     let selectedAvatar = null;
+    let selectedAvatarFile = null;
+    let previewUrl = null;
     function t(key) { return translations[activeLang][key]; }
 
     function selectAvatar(button, value) {
       avatarGrid.querySelectorAll(".avatar-option").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
       selectedAvatar = value;
+      galleryButton.setAttribute("aria-pressed", String(button === galleryButton));
       formMessage.textContent = t("avatarSelected");
     }
     Array.from({ length: window.FortniteAvatars.count }, (_, index) => index).forEach(index => {
@@ -179,27 +210,78 @@
       art.className = "avatar-art";
       art.innerHTML = window.FortniteAvatars.getSvg(`preset-${index + 1}`);
       button.append(art);
-      button.addEventListener("click", () => selectAvatar(button, `preset-${index + 1}`));
+      button.addEventListener("click", () => {
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        }
+        selectedAvatarFile = null;
+        uploadInput.value = "";
+        galleryButton.replaceChildren(document.createTextNode(t("galleryButton")));
+        galleryButton.setAttribute("aria-pressed", "false");
+        galleryButton.removeAttribute("aria-label");
+        galleryButton.removeAttribute("title");
+        selectAvatar(button, `preset-${index + 1}`);
+      });
       avatarGrid.append(button);
     });
 
-    document.getElementById("loginForm").addEventListener("submit", event => {
+    galleryButton.addEventListener("click", () => uploadInput.click());
+    uploadInput.addEventListener("change", () => {
+      const file = uploadInput.files?.[0];
+      uploadInput.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        formMessage.textContent = t("galleryInvalid");
+        return;
+      }
+      if (file.size > maxImageBytes) {
+        formMessage.textContent = t("galleryTooLarge");
+        return;
+      }
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      selectedAvatarFile = file;
+      previewUrl = URL.createObjectURL(file);
+      const image = document.createElement("img");
+      image.src = previewUrl;
+      image.alt = t("gallerySelected");
+      galleryButton.replaceChildren(image, document.createTextNode(`${t("gallerySelected")} · ${(file.size / (1024 * 1024)).toFixed(1)} MB`));
+      galleryButton.setAttribute("aria-label", t("gallerySelected"));
+      galleryButton.title = file.name;
+      selectAvatar(galleryButton, "gallery");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
       event.preventDefault();
       if (!selectedAvatar) {
         formMessage.textContent = t("chooseAvatar");
         return;
       }
+      const profile = {
+        email: emailInput.value.trim().toLowerCase(),
+        name: nameInput.value.trim(),
+        avatar: selectedAvatar
+      };
+      if (!profile.name) {
+        formMessage.textContent = t("nameRequired");
+        nameInput.focus();
+        return;
+      }
+      const submit = document.querySelector("#loginForm .submit");
+      submit.disabled = true;
       try {
-        const profile = {
-          email: emailInput.value.trim().toLowerCase(),
-          name: nameInput.value.trim(),
-          avatar: selectedAvatar
-        };
-        if (!profile.name) {
-          formMessage.textContent = t("nameRequired");
-          nameInput.focus();
-          return;
+        if (selectedAvatar === "gallery") {
+          await window.FortniteProfileStore.saveAvatar(selectedAvatarFile);
+        } else {
+          await window.FortniteProfileStore.clearAvatar();
         }
+      } catch (error) {
+        console.error("Could not save gallery avatar:", error);
+        formMessage.textContent = t("gallerySaveFailed");
+        submit.disabled = false;
+        return;
+      }
+      try {
         localStorage.setItem("fortniteHubProfile", JSON.stringify(profile));
         try {
           sessionStorage.setItem("fortniteHubProfileNew", "1");
@@ -210,7 +292,16 @@
         window.setTimeout(() => window.location.assign("index.html"), 450);
       } catch (error) {
         console.error("Could not save local profile:", error);
+        if (selectedAvatar === "gallery") {
+          try {
+            await window.FortniteProfileStore.clearAvatar();
+          } catch (cleanupError) {
+            console.error("Could not clean up an unsaved gallery avatar:", cleanupError);
+          }
+        }
         formMessage.textContent = t("saveFailed");
+      } finally {
+        submit.disabled = false;
       }
     });
 
@@ -244,7 +335,17 @@
         option.setAttribute("aria-label", label);
         option.title = label;
       });
+      if (!selectedAvatarFile) galleryButton.textContent = t("galleryButton");
+      else {
+        const image = document.createElement("img");
+        image.src = previewUrl;
+        image.alt = t("gallerySelected");
+        galleryButton.replaceChildren(image, document.createTextNode(`${t("gallerySelected")} · ${(selectedAvatarFile.size / (1024 * 1024)).toFixed(1)} MB`));
+      }
     }
+    window.addEventListener("beforeunload", () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    });
   </script>
 </body>
 </html>
