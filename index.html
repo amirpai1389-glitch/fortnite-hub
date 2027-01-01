@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="فورتنایت هاب؛ آیتم‌شاپ، فصل‌ها، اخبار و راهنمای بازی در یک جمع دوستانه.">
   <title>Fortnite Hub | خانه</title>
+  <script>
+    try {
+      const profile = JSON.parse(localStorage.getItem("fortniteHubProfile"));
+      const hasProfile = profile && profile.email && profile.name &&
+        (/^preset-\d{1,2}$/.test(profile.avatar) || profile.avatar === "gallery");
+      if (!hasProfile) window.location.replace("login.html");
+    } catch {
+      window.location.replace("login.html");
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">

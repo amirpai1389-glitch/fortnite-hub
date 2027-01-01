@@ -20,6 +20,13 @@
     .flag { font-size: 1.1rem; line-height: 1; }
     main { width: min(1120px,100%); margin: 24px auto 60px; padding: 0 24px; }
     .card { max-width: 760px; margin: auto; padding: clamp(24px,5vw,46px); border: 1px solid #ffffff15; border-radius: 24px; background: linear-gradient(145deg,#141c29f5,#10151ff5); box-shadow: 0 28px 90px #0007; }
+    .welcome-step { position: relative; overflow: hidden; text-align: center; }
+    .welcome-step::before { position: absolute; inset: -100px -80px auto auto; width: 240px; height: 240px; border-radius: 50%; background: #00d4ff20; content: ""; filter: blur(35px); pointer-events: none; }
+    .welcome-step > * { position: relative; }
+    .welcome-step h1 { font-size: clamp(2.2rem,7vw,3.3rem); background: linear-gradient(90deg,#00d4ff,#a77bff,#ff2d95); color: transparent; background-clip: text; }
+    .welcome-step .subtitle { max-width: 540px; margin: 0 auto 28px; }
+    .welcome-step .continue { max-width: 320px; }
+    .welcome-step[hidden], .auth-card[hidden], .language-step[hidden] { display: none; }
     .language-step { max-width: 600px; }
     .language-options { display: grid; gap: 12px; margin: 24px 0; }
     .language-choice { width: 100%; padding: 16px 18px; text-align: start; font-weight: 600; }
@@ -27,7 +34,6 @@
     .language-choice[aria-pressed="true"] { box-shadow: 0 0 0 3px #00d4ff20; }
     .continue { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(100deg,#00aee0,#7b2ff7); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
     .continue:disabled { opacity: .45; cursor: not-allowed; }
-    .auth-card[hidden], .language-step[hidden] { display: none; }
     .eyebrow { margin: 0 0 10px; color: #00d4ff; font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
     h1 { margin: 0 0 10px; font-size: clamp(1.8rem,5vw,2.4rem); }
     .subtitle { margin: 0 0 26px; color: #9da9b8; line-height: 1.8; }
@@ -74,7 +80,13 @@
     <a class="brand" href="index.html">FORTNITE HUB</a>
   </header>
   <main>
-    <section class="card language-step" id="languageStep" aria-labelledby="languageTitle">
+    <section class="card welcome-step" id="welcomeStep" aria-labelledby="welcomeTitle">
+      <p class="eyebrow">FORTNITE HUB</p>
+      <h1 id="welcomeTitle" data-i18n="welcomeTitle">به Fortnite Hub خوش اومدی!</h1>
+      <p class="subtitle" data-i18n="welcomeDescription">اینجا می‌تونی آیتم‌شاپ، خبرها و حال‌وهوای فصل‌های فورتنایت رو دنبال کنی. برای شروع، اول زبانت رو انتخاب می‌کنیم.</p>
+      <button id="welcomeContinue" class="continue" type="button" data-i18n="welcomeContinue">شروع کنیم</button>
+    </section>
+    <section class="card language-step" id="languageStep" aria-labelledby="languageTitle" hidden>
       <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
       <h1 id="languageTitle" data-i18n="languageTitle">اول زبانت را انتخاب کن</h1>
       <p class="subtitle" data-i18n="languageSubtitle">برای ادامه، زبان موردنظرت را انتخاب کن.</p>
@@ -84,6 +96,7 @@
         <button class="language-choice" type="button" data-lang="de" aria-pressed="false"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</button>
       </div>
       <button id="continueButton" class="continue" type="button" disabled data-i18n="continue">ادامه</button>
+      <button id="backToWelcome" class="change-language" type="button" data-i18n="backToWelcome">← بازگشت</button>
     </section>
     <section class="card auth-card" id="authCard" aria-labelledby="pageTitle" hidden>
       <p class="eyebrow" data-i18n="eyebrow">حساب بازیکن</p>
@@ -120,6 +133,10 @@
   <script>
     const translations = {
       fa: {
+        welcomeTitle: "به Fortnite Hub خوش اومدی!",
+        welcomeDescription: "اینجا می‌تونی آیتم‌شاپ، خبرها و حال‌وهوای فصل‌های فورتنایت رو دنبال کنی. برای شروع، اول زبانت رو انتخاب می‌کنیم.",
+        welcomeContinue: "شروع کنیم",
+        backToWelcome: "← بازگشت",
         eyebrow: "حساب بازیکن", languageTitle: "اول زبانت را انتخاب کن",
         languageSubtitle: "برای ادامه، زبان موردنظرت را انتخاب کن.", continue: "ادامه",
         loginTitle: "ورود به Fortnite Hub",
@@ -139,6 +156,10 @@
         saveFailed: "ذخیرهٔ پروفایل ممکن نشد. فضای ذخیره‌سازی مرورگر را بررسی کن."
       },
       en: {
+        welcomeTitle: "Welcome to Fortnite Hub!",
+        welcomeDescription: "Follow the Item Shop, game news, and Fortnite seasons here. First, choose your language to get started.",
+        welcomeContinue: "Get started",
+        backToWelcome: "← Back",
         eyebrow: "Player account", languageTitle: "Choose your language first",
         languageSubtitle: "Select a language to continue.", continue: "Continue",
         loginTitle: "Sign in to Fortnite Hub",
@@ -158,6 +179,10 @@
         saveFailed: "Could not save your profile. Check your browser storage."
       },
       de: {
+        welcomeTitle: "Willkommen bei Fortnite Hub!",
+        welcomeDescription: "Entdecke den Item-Shop, Spielneuigkeiten und die Fortnite-Saisons. Wähle zuerst deine Sprache, um loszulegen.",
+        welcomeContinue: "Los geht's",
+        backToWelcome: "← Zurück",
         eyebrow: "Spielerkonto", languageTitle: "Wähle zuerst deine Sprache",
         languageSubtitle: "Wähle eine Sprache, um fortzufahren.", continue: "Weiter",
         loginTitle: "Bei Fortnite Hub anmelden",
@@ -179,6 +204,7 @@
     };
     const avatarGrid = document.getElementById("avatarGrid");
     const formMessage = document.getElementById("formMessage");
+    const welcomeStep = document.getElementById("welcomeStep");
     const languageStep = document.getElementById("languageStep");
     const authCard = document.getElementById("authCard");
     const emailInput = document.getElementById("email");
@@ -311,6 +337,16 @@
         document.querySelectorAll(".language-choice").forEach(choice => choice.setAttribute("aria-pressed", String(choice === button)));
         document.getElementById("continueButton").disabled = false;
       });
+    });
+    document.getElementById("welcomeContinue").addEventListener("click", () => {
+      welcomeStep.hidden = true;
+      languageStep.hidden = false;
+      document.querySelector(".language-choice").focus();
+    });
+    document.getElementById("backToWelcome").addEventListener("click", () => {
+      languageStep.hidden = true;
+      welcomeStep.hidden = false;
+      document.getElementById("welcomeContinue").focus();
     });
     document.getElementById("continueButton").addEventListener("click", () => {
       if (!chosenLang) return;
