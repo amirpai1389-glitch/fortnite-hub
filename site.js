@@ -16,6 +16,7 @@
       (/^preset-\d{1,2}$/.test(profile?.avatar) ||
         ["cyrus", "messi", "germany", "gallery"].includes(profile.avatar))
     );
+    document.body.classList.toggle("achaemenid-mode", validProfile && profile.avatar === "cyrus");
     accountArea.hidden = !validProfile;
     document.getElementById("loginLink").hidden = validProfile;
     if (!validProfile) return;

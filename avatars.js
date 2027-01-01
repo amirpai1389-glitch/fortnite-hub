@@ -13,21 +13,91 @@
     ...Array.from({ length: 17 }, (_, index) => `preset-${index + 1}`)
   ];
   const cyrusLine = "منم کوروش، شاه جهان، شاه شاه‌ها.";
+  let speechRequestId = 0;
+  let pendingSpeechCleanup = null;
 
-  function speakCyrusLine() {
-    const speech = window.speechSynthesis;
-    if (!speech || typeof window.SpeechSynthesisUtterance !== "function") return false;
-    const persianVoice = speech.getVoices().find(voice => /^fa(?:-|$)/i.test(voice.lang));
-    if (!persianVoice) return false;
+  function cancelSpeech() {
+    speechRequestId += 1;
+    if (pendingSpeechCleanup) {
+      pendingSpeechCleanup();
+      pendingSpeechCleanup = null;
+    }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
 
-    speech.cancel();
-    const utterance = new window.SpeechSynthesisUtterance(cyrusLine);
-    utterance.lang = persianVoice.lang;
-    utterance.voice = persianVoice;
+  function speakWithVoice(text, voice, speech, onEnd) {
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = voice.lang;
+    utterance.voice = voice;
     utterance.rate = 0.88;
     utterance.pitch = 0.95;
-    speech.speak(utterance);
+    let completed = false;
+    const timeoutId = window.setTimeout(() => {
+      speech.cancel();
+      finish(false);
+    }, 15000);
+    function finish(played) {
+      if (completed) return;
+      completed = true;
+      window.clearTimeout(timeoutId);
+      onEnd?.(played);
+    }
+    utterance.onend = () => finish(true);
+    utterance.onerror = () => finish(false);
+    try {
+      speech.speak(utterance);
+      return true;
+    } catch (error) {
+      console.error("Could not start Persian speech:", error);
+      finish(false);
+      return false;
+    }
+  }
+
+  function speakPersian(text, onEnd) {
+    const speech = window.speechSynthesis;
+    if (!speech || typeof window.SpeechSynthesisUtterance !== "function") return false;
+    cancelSpeech();
+    const requestId = speechRequestId;
+    const findPersianVoice = () => speech.getVoices().find(voice => /^fa(?:-|$)/i.test(voice.lang));
+    const persianVoice = findPersianVoice();
+    if (persianVoice) return speakWithVoice(text, persianVoice, speech, onEnd);
+    if (typeof onEnd !== "function") return false;
+
+    let settled = false;
+    const cleanup = () => {
+      window.clearTimeout(voiceLoadTimeout);
+      speech.removeEventListener("voiceschanged", startWhenReady);
+    };
+    const voiceLoadTimeout = window.setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      pendingSpeechCleanup = null;
+      onEnd(false);
+    }, 2500);
+    function startWhenReady() {
+      const loadedVoice = findPersianVoice();
+      if (!loadedVoice || settled || requestId !== speechRequestId) return;
+      settled = true;
+      cleanup();
+      pendingSpeechCleanup = null;
+      speakWithVoice(text, loadedVoice, speech, onEnd);
+    }
+    pendingSpeechCleanup = cleanup;
+    speech.addEventListener("voiceschanged", startWhenReady);
     return true;
+  }
+
+  function speakCyrusLine(onEnd) {
+    return speakPersian(cyrusLine, onEnd);
+  }
+
+  function speakCyrusPrinciples(onEnd) {
+    return speakPersian(
+      "سه اصل زرتشت: پندار نیک، گفتار نیک، کردار نیک. تبریک به تو، ای آریایی اصیل.",
+      onEnd
+    );
   }
 
   function getSvg(avatarId) {
@@ -56,23 +126,34 @@
     }
     if (avatarId === "messi") {
       return `<svg viewBox="0 0 96 96" role="img" aria-label="Argentina football avatar">
-        <defs><clipPath id="messi-circle"><circle cx="48" cy="48" r="46"/></clipPath></defs>
-        <circle cx="48" cy="48" r="46" fill="#76cef2"/>
+        <defs>
+          <clipPath id="messi-circle"><circle cx="48" cy="48" r="46"/></clipPath>
+          <linearGradient id="messi-sky" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#93ddf4"/><stop offset="1" stop-color="#348ab5"/></linearGradient>
+          <linearGradient id="messi-skin" x1="0.15" y1="0" x2="0.85" y2="1"><stop stop-color="#f6d2b1"/><stop offset=".62" stop-color="#d99c78"/><stop offset="1" stop-color="#a96752"/></linearGradient>
+          <linearGradient id="messi-shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#c5e8f7"/></linearGradient>
+        </defs>
+        <circle cx="48" cy="48" r="46" fill="url(#messi-sky)"/>
         <g clip-path="url(#messi-circle)">
-          <path d="M0 26h96v15H0zm0 29h96v15H0z" fill="#f7fbff"/>
-          <path d="M9 96c2-22 15-31 39-31s37 9 39 31" fill="#f7fbff" stroke="#1b4e91" stroke-width="2.5"/>
-          <path d="M31 68h34l10 28H21z" fill="#76cef2" stroke="#1b4e91" stroke-width="2"/>
-          <path d="m42 68 6 9 6-9m-6 9v19" fill="none" stroke="#f7fbff" stroke-width="3"/>
-          <path d="M40 60h16v12l-8 7-8-7z" fill="#d7a47c"/>
-          <path d="M31 30c-1-15 6-23 17-23s18 8 17 23l-5 20c-2 9-7 14-12 14s-10-5-12-14z" fill="#f1c39b" stroke="#513c33" stroke-width="2"/>
-          <path d="M30 30c0-16 7-25 18-25 12 0 19 9 18 25l-5-8-8-4-8 5-9-2z" fill="#554139"/>
-          <path d="M33 21c-3 4-4 9-3 14l4-1zm30 0c3 4 4 9 3 14l-4-1z" fill="#554139"/>
-          <path d="M36 32q5-4 10 0m4 0q5-4 10 0" fill="none" stroke="#604539" stroke-width="2" stroke-linecap="round"/>
-          <path d="M38 35h6m8 0h6" stroke="#21344c" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="41" cy="35" r="1" fill="#17283c"/><circle cx="55" cy="35" r="1" fill="#17283c"/>
-          <path d="m47 36-2 8 4 1" fill="none" stroke="#b77c62" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M39 47q9 5 18 0l-2 9q-7 7-14 0z" fill="#8a5947"/>
-          <path d="M41 48q7 3 14 0m-12 5h10" fill="none" stroke="#51382f" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M0 23h96v13H0zm0 37h96v12H0z" fill="#e8f8ff" opacity=".8"/>
+          <path d="M0 42h96v11H0z" fill="#73c9e8" opacity=".65"/>
+          <path d="M8 96c2-22 14-31 40-31s38 9 40 31" fill="url(#messi-shirt)" stroke="#173d68" stroke-width="2"/>
+          <path d="M29 70h12l7 10 7-10h12l8 26H21z" fill="#78c9e5"/>
+          <path d="M41 68h14l-7 12z" fill="#f9fcff"/>
+          <path d="M48 80v16" stroke="#f9fcff" stroke-width="3"/>
+          <path d="M39 57h18v16l-9 7-9-7z" fill="url(#messi-skin)"/>
+          <path d="M30 30c0-15 7-23 18-23s18 8 18 23l-3 19c-2 11-8 18-15 18s-13-7-15-18z" fill="url(#messi-skin)" stroke="#754c3b" stroke-width="1.4"/>
+          <path d="M31 27c0-15 7-23 18-23 11 0 19 8 18 23l-5-8-7-4-7 5-8-1-5 8-3 9-3-2z" fill="#49382f"/>
+          <path d="M33 19c-3 5-4 11-3 17m33-17c3 5 4 11 3 17" fill="none" stroke="#6b4c3b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 31q6-5 12-1m4 0q6-4 12 1" fill="none" stroke="#654537" stroke-width="2" stroke-linecap="round"/>
+          <path d="M37 34q4-2 8 0m6 0q4-2 8 0" fill="none" stroke="#fff4e8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M39 35h5m8 0h5" stroke="#293b4a" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="42" cy="35" r="1.2" fill="#17283c"/><circle cx="54" cy="35" r="1.2" fill="#17283c"/>
+          <path d="m48 36-2 8 4 1" fill="none" stroke="#a96853" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M37 45q3 2 6 0m10 0q3 2 6 0" fill="none" stroke="#bf8067" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M36 47q3 3 6 2l6 2 6-2q3 1 6-2l-2 10q-4 7-10 7t-10-7z" fill="#60463b"/>
+          <path d="M41 48q7 4 14 0m-10 5h6" fill="none" stroke="#4c382f" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M33 37c0 11 4 21 9 25m21-25c0 11-4 21-9 25" fill="none" stroke="#8c5a46" stroke-width="1" opacity=".65"/>
+          <path d="M35 21q4-8 11-10m4 1q8 0 12 7" fill="none" stroke="#80614b" stroke-width="1.3" stroke-linecap="round"/>
           <circle cx="76" cy="76" r="10" fill="#fff" stroke="#1b4e91" stroke-width="2"/>
           <path d="m76 69 3 4-2 5h-5l-2-5 3-4zm0 9 4 3m-6-3-4 3m6-12v-4" fill="none" stroke="#1b4e91" stroke-width="1.5"/>
         </g>
@@ -122,5 +203,12 @@
     </svg>`;
   }
 
-  window.FortniteAvatars = Object.freeze({ count: 17, choices: Object.freeze(choices), getSvg, speakCyrusLine });
+  window.FortniteAvatars = Object.freeze({
+    count: 17,
+    choices: Object.freeze(choices),
+    getSvg,
+    cancelSpeech,
+    speakCyrusLine,
+    speakCyrusPrinciples
+  });
 })();

@@ -72,11 +72,34 @@
     .message { min-height: 1.5em; margin: 12px 0 0; color: #71d7ff; font-size: .9rem; }
     .back { display: inline-block; margin-top: 22px; color: #9da9b8; font-size: .9rem; text-decoration: none; }
     .back:hover { color: #00d4ff; }
+    body.achaemenid-mode { background: radial-gradient(ellipse at 50% 0,#71501d55 0,transparent 42%),repeating-linear-gradient(135deg,#d9b86608 0 2px,transparent 2px 38px),#100d08; }
+    body.achaemenid-mode .topbar { border-bottom: 1px solid #d6ad6066; background: #171109e8; }
+    body.achaemenid-mode .brand, body.achaemenid-mode .eyebrow { background: linear-gradient(90deg,#f7e5a7,#c89636); color: transparent; background-clip: text; }
+    body.achaemenid-mode .card { border-color: #d6ad6066; background: linear-gradient(145deg,#281e12f5,#151109f5); box-shadow: 0 28px 90px #0009,0 0 55px #d6ad601c; }
+    body.achaemenid-mode .avatar-option { background: linear-gradient(145deg,#382a16,#1b140b); }
+    body.achaemenid-mode .avatar-option[aria-pressed="true"], body.achaemenid-mode .gallery-button[aria-pressed="true"] { border-color: #e6c46e; box-shadow: 0 0 0 3px #e6c46e30,0 0 24px #d6ad6060; }
+    body.achaemenid-mode .submit, body.achaemenid-mode .continue { background: linear-gradient(100deg,#a97927,#e5c46e,#8d5c1f); color: #1c1308; }
+    body.achaemenid-mode .message { color: #f0d68e; }
+    .cyrus-welcome-step[hidden] { display: none; }
+    .cyrus-welcome-step:not([hidden]) { position: fixed; inset: 0; z-index: 1000; display: grid; align-content: center; justify-items: center; gap: 12px; width: 100%; height: 100vh; height: 100dvh; max-width: none; margin: 0; padding: 28px 22px; overflow-y: auto; border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 18%,#9c722a42,transparent 52%),repeating-linear-gradient(45deg,#e1bc5d08 0 2px,transparent 2px 42px),#100d08; text-align: center; }
+    .cyrus-welcome-emblem { width: 92px; height: 92px; filter: drop-shadow(0 0 24px #d6ad6070); }
+    .cyrus-welcome-emblem svg { display: block; width: 100%; height: 100%; }
+    .cyrus-welcome-step h1 { color: #f3d994; font-size: clamp(2rem,6vw,3.2rem); }
+    .cyrus-welcome-step .subtitle { max-width: 650px; margin: 0 auto; color: #ead9b1; }
+    .cyrus-principles { display: grid; width: min(660px,100%); grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 8px 0; padding: 0; list-style: none; }
+    .cyrus-principles li { display: grid; min-height: 76px; place-items: center; padding: 13px 10px; border: 1px solid #d6ad6055; border-radius: 14px; background: #d6ad6010; color: #f3d994; font-size: 1.05rem; font-weight: 800; }
+    .cyrus-voice-status { min-height: 1.4em; margin: 0; color: #c9b786; font-size: .86rem; }
+    .cyrus-welcome-step .continue { width: min(360px,100%); }
     @media (max-width: 650px) {
       .topbar { padding: 17px 16px; }
       main { margin-top: 12px; padding: 0 14px; }
       .card { border-radius: 19px; }
       .avatar-secondary-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
+    }
+    @media (max-width: 480px) {
+      .cyrus-principles { gap: 6px; }
+      .cyrus-principles li { padding: 10px 4px; font-size: .88rem; }
+      .cyrus-welcome-step:not([hidden]) { padding: 20px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -147,6 +170,21 @@
       <p class="notice" data-i18n="notice">این پروفایل فقط روی همین مرورگر ذخیره می‌شود؛ ایمیل تأیید یا ورود امن در این نسخه فعال نیست.</p>
       <a class="back" href="index.html" data-i18n="back">← بازگشت به سایت</a>
     </section>
+    <section class="card cyrus-welcome-step" id="cyrusWelcomeStep" aria-labelledby="cyrusWelcomeTitle" hidden>
+      <div class="cyrus-welcome-emblem" id="cyrusWelcomeEmblem" aria-hidden="true"></div>
+      <p class="eyebrow" data-i18n="cyrusWelcomeEyebrow">کوروش کبیر انتخاب شد</p>
+      <h1 id="cyrusWelcomeTitle" data-i18n="cyrusWelcomeTitle">پیامی از کوروش</h1>
+      <p class="subtitle" data-i18n="cyrusWelcomeQuote">منم کوروش، شاه جهان، شاه شاه‌ها.</p>
+      <h2 data-i18n="cyrusPrinciplesTitle">سه اصل آیین زرتشت</h2>
+      <ol class="cyrus-principles">
+        <li data-i18n="cyrusPrincipleThoughts">پندار نیک</li>
+        <li data-i18n="cyrusPrincipleWords">گفتار نیک</li>
+        <li data-i18n="cyrusPrincipleDeeds">کردار نیک</li>
+      </ol>
+      <p class="subtitle cyrus-praise" data-i18n="cyrusPraise">تبریک به تو، ای آریایی اصیل.</p>
+      <p class="cyrus-voice-status" id="cyrusVoiceStatus" role="status" aria-live="polite"></p>
+      <button id="cyrusWelcomeContinue" class="continue" type="button" data-i18n="cyrusWelcomeContinue">بازگشت به ادامهٔ ثبت‌نام</button>
+    </section>
   </main>
   <script src="avatars.js"></script>
   <script src="profile-store.js"></script>
@@ -162,7 +200,17 @@
         secondaryAvatarGroup: "آواتارهای فرعی",
         cyrusAvatarLabel: "آواتار کوروش کبیر — ایران",
         cyrusAvatarName: "کوروش کبیر",
-        cyrusSelectedMessage: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        cyrusSelectedMessage: "کوروش کبیر انتخاب شد.",
+        cyrusWelcomeEyebrow: "کوروش کبیر انتخاب شد",
+        cyrusWelcomeTitle: "پیامی از کوروش",
+        cyrusWelcomeQuote: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        cyrusPrinciplesTitle: "سه اصل آیین زرتشت",
+        cyrusPrincipleThoughts: "پندار نیک",
+        cyrusPrincipleWords: "گفتار نیک",
+        cyrusPrincipleDeeds: "کردار نیک",
+        cyrusPraise: "تبریک به تو، ای آریایی اصیل.",
+        cyrusWelcomeContinue: "بازگشت به ادامهٔ ثبت‌نام",
+        cyrusSpeaking: "کوروش در حال گفتن سه اصل است…",
         voiceUnavailable: "صدای فارسی در این مرورگر در دسترس نیست.",
         messiAvatarLabel: "آواتار فوتبال آرژانتین — مسی",
         messiAvatarName: "لیونل مسی",
@@ -197,7 +245,17 @@
         secondaryAvatarGroup: "Secondary avatars",
         cyrusAvatarLabel: "Cyrus the Great — Iran",
         cyrusAvatarName: "Cyrus the Great",
-        cyrusSelectedMessage: "I am Cyrus, king of the world, king of kings.",
+        cyrusSelectedMessage: "Cyrus the Great selected.",
+        cyrusWelcomeEyebrow: "Cyrus the Great selected",
+        cyrusWelcomeTitle: "A message from Cyrus",
+        cyrusWelcomeQuote: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        cyrusPrinciplesTitle: "Three Zoroastrian principles",
+        cyrusPrincipleThoughts: "Good thoughts",
+        cyrusPrincipleWords: "Good words",
+        cyrusPrincipleDeeds: "Good deeds",
+        cyrusPraise: "Congratulations, proud friend of Iranian heritage.",
+        cyrusWelcomeContinue: "Return to sign-up",
+        cyrusSpeaking: "Cyrus is sharing the three principles…",
         voiceUnavailable: "A Persian voice is not available in this browser.",
         messiAvatarLabel: "Argentina football avatar — Messi",
         messiAvatarName: "Lionel Messi",
@@ -232,7 +290,17 @@
         secondaryAvatarGroup: "Weitere Avatare",
         cyrusAvatarLabel: "Kyros der Große — Iran",
         cyrusAvatarName: "Kyros der Große",
-        cyrusSelectedMessage: "Ich bin Kyros, König der Welt, König der Könige.",
+        cyrusSelectedMessage: "Kyros der Große ausgewählt.",
+        cyrusWelcomeEyebrow: "Kyros der Große ausgewählt",
+        cyrusWelcomeTitle: "Eine Botschaft von Kyros",
+        cyrusWelcomeQuote: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        cyrusPrinciplesTitle: "Drei zoroastrische Grundsätze",
+        cyrusPrincipleThoughts: "Gute Gedanken",
+        cyrusPrincipleWords: "Gute Worte",
+        cyrusPrincipleDeeds: "Gute Taten",
+        cyrusPraise: "Glückwunsch, stolzer Freund des iranischen Kulturerbes.",
+        cyrusWelcomeContinue: "Zurück zur Anmeldung",
+        cyrusSpeaking: "Kyros spricht die drei Grundsätze…",
         voiceUnavailable: "In diesem Browser ist keine persische Stimme verfügbar.",
         messiAvatarLabel: "Argentinischer Fußball-Avatar — Messi",
         messiAvatarName: "Lionel Messi",
@@ -267,7 +335,17 @@
         secondaryAvatarGroup: "Avatares secundarios",
         cyrusAvatarLabel: "Ciro el Grande — Irán",
         cyrusAvatarName: "Ciro el Grande",
-        cyrusSelectedMessage: "Soy Ciro, rey del mundo, rey de reyes.",
+        cyrusSelectedMessage: "Se seleccionó a Ciro el Grande.",
+        cyrusWelcomeEyebrow: "Ciro el Grande seleccionado",
+        cyrusWelcomeTitle: "Un mensaje de Ciro",
+        cyrusWelcomeQuote: "منم کوروش، شاه جهان، شاه شاه‌ها.",
+        cyrusPrinciplesTitle: "Tres principios del zoroastrismo",
+        cyrusPrincipleThoughts: "Buenos pensamientos",
+        cyrusPrincipleWords: "Buenas palabras",
+        cyrusPrincipleDeeds: "Buenas acciones",
+        cyrusPraise: "Felicitaciones, orgulloso amigo de la cultura iraní.",
+        cyrusWelcomeContinue: "Volver al registro",
+        cyrusSpeaking: "Ciro está compartiendo los tres principios…",
         voiceUnavailable: "Este navegador no tiene una voz en persa disponible.",
         messiAvatarLabel: "Avatar de fútbol argentino — Messi",
         messiAvatarName: "Lionel Messi",
@@ -309,6 +387,8 @@
     const welcomeStep = document.getElementById("welcomeStep");
     const languageStep = document.getElementById("languageStep");
     const authCard = document.getElementById("authCard");
+    const cyrusWelcomeStep = document.getElementById("cyrusWelcomeStep");
+    const cyrusVoiceStatus = document.getElementById("cyrusVoiceStatus");
     const emailInput = document.getElementById("email");
     const nameInput = document.getElementById("displayName");
     const uploadInput = document.getElementById("avatarUpload");
@@ -319,7 +399,57 @@
     let selectedAvatar = null;
     let selectedAvatarFile = null;
     let previewUrl = null;
+    let cyrusSequenceId = 0;
+    let cyrusIntroTimer = null;
+    let cyrusReturnTimer = null;
     function t(key) { return translations[activeLang][key]; }
+
+    document.getElementById("cyrusWelcomeEmblem").innerHTML = window.FortniteAvatars.getSvg("cyrus");
+
+    function resetCyrusSequence(preserveTheme = false) {
+      cyrusSequenceId += 1;
+      window.clearTimeout(cyrusIntroTimer);
+      window.clearTimeout(cyrusReturnTimer);
+      cyrusIntroTimer = null;
+      cyrusReturnTimer = null;
+      window.FortniteAvatars.cancelSpeech();
+      if (!preserveTheme) document.body.classList.remove("achaemenid-mode");
+      cyrusWelcomeStep.hidden = true;
+      return cyrusSequenceId;
+    }
+
+    function returnToNormalFlow(sequenceId) {
+      if (sequenceId !== cyrusSequenceId) return;
+      resetCyrusSequence(true);
+      authCard.hidden = false;
+      avatarGrid.querySelector('.avatar-option[aria-pressed="true"]')?.focus();
+    }
+
+    function showCyrusWelcome(sequenceId, quotePlayed) {
+      if (sequenceId !== cyrusSequenceId || selectedAvatar !== "cyrus" || !cyrusWelcomeStep.hidden) return;
+      window.clearTimeout(cyrusIntroTimer);
+      cyrusIntroTimer = null;
+      authCard.hidden = true;
+      cyrusWelcomeStep.hidden = false;
+      cyrusVoiceStatus.textContent = "";
+      document.getElementById("cyrusWelcomeContinue").focus();
+      if (!quotePlayed) {
+        cyrusVoiceStatus.textContent = t("voiceUnavailable");
+        return;
+      }
+
+      cyrusVoiceStatus.textContent = t("cyrusSpeaking");
+      const principlesStarted = window.FortniteAvatars.speakCyrusPrinciples(played => {
+        if (sequenceId !== cyrusSequenceId) return;
+        if (!played) {
+          cyrusVoiceStatus.textContent = t("voiceUnavailable");
+          return;
+        }
+        cyrusVoiceStatus.textContent = "";
+        cyrusReturnTimer = window.setTimeout(() => returnToNormalFlow(sequenceId), 1500);
+      });
+      if (!principlesStarted) cyrusVoiceStatus.textContent = t("voiceUnavailable");
+    }
 
     function avatarName(value) {
       if (value === "cyrus") return t("cyrusAvatarName");
@@ -338,14 +468,23 @@
     }
 
     function selectAvatar(button, value) {
+      const sequenceId = resetCyrusSequence();
       avatarGrid.querySelectorAll(".avatar-option").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
       selectedAvatar = value;
       galleryButton.setAttribute("aria-pressed", String(button === galleryButton));
-      formMessage.textContent = value === "cyrus"
-        ? `${t("cyrusSelectedMessage")}${window.FortniteAvatars.speakCyrusLine() ? "" : ` ${t("voiceUnavailable")}`}`
-        : value === "gallery"
-          ? t("gallerySelected")
-          : t("avatarSelected").replace("{avatar}", avatarName(value));
+      if (value === "cyrus") {
+        document.body.classList.add("achaemenid-mode");
+        formMessage.textContent = t("cyrusSelectedMessage");
+        const quoteStarted = window.FortniteAvatars.speakCyrusLine(played => showCyrusWelcome(sequenceId, played));
+        cyrusIntroTimer = window.setTimeout(
+          () => showCyrusWelcome(sequenceId, false),
+          quoteStarted ? 12000 : 1200
+        );
+        return;
+      }
+      formMessage.textContent = value === "gallery"
+        ? t("gallerySelected")
+        : t("avatarSelected").replace("{avatar}", avatarName(value));
     }
     const avatarChoices = window.FortniteAvatars.choices;
     avatarChoices.forEach((avatarId, index) => {
@@ -487,6 +626,9 @@
     document.getElementById("changeLanguage").addEventListener("click", () => {
       authCard.hidden = true;
       languageStep.hidden = false;
+    });
+    document.getElementById("cyrusWelcomeContinue").addEventListener("click", () => {
+      returnToNormalFlow(cyrusSequenceId);
     });
     function setLanguage(lang) {
       activeLang = translations[lang] ? lang : "fa";
